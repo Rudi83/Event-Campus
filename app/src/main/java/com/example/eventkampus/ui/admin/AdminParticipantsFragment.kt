@@ -1,5 +1,6 @@
 package com.example.eventkampus.ui.admin
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -48,7 +49,15 @@ class AdminParticipantsFragment : Fragment() {
     private fun setupRecyclerView() {
         adapter = GroupedParticipantsAdapter(
             onApprove = { ticket -> showApproveDialog(ticket) },
-            onReject  = { ticket -> showRejectDialog(ticket) }
+            onReject  = { ticket -> showRejectDialog(ticket) },
+            onEventHeaderClick = { eventId, eventTitle ->
+                // Buka ManageParticipantsActivity untuk event yang diklik
+                val intent = Intent(requireContext(), ManageParticipantsActivity::class.java).apply {
+                    putExtra(ManageParticipantsActivity.EXTRA_EVENT_ID, eventId)
+                    putExtra(ManageParticipantsActivity.EXTRA_EVENT_TITLE, eventTitle)
+                }
+                startActivity(intent)
+            }
         )
         binding.rvAllParticipants.layoutManager = LinearLayoutManager(requireContext())
         binding.rvAllParticipants.adapter = adapter

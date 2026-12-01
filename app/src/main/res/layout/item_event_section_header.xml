@@ -11,12 +11,18 @@
     android:paddingEnd="16dp"
     android:paddingBottom="8dp">
 
-    <!-- Label Section -->
+    <!-- Label Section — seluruh baris ini bisa diklik -->
     <LinearLayout
+        android:id="@+id/layoutSectionHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
         android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp">
 
         <!-- Garis aksen kiri -->
         <View
@@ -75,6 +81,18 @@
                 tools:text="3" />
 
         </LinearLayout>
+
+        <!-- Ikon panah kanan — hint bisa diklik -->
+        <ImageView
+            android:id="@+id/ivHeaderArrow"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_marginStart="8dp"
+            android:src="@drawable/ic_arrow_back"
+            android:rotation="180"
+            android:contentDescription="@null"
+            android:visibility="visible"
+            app:tint="@color/text_tertiary" />
 
     </LinearLayout>
 

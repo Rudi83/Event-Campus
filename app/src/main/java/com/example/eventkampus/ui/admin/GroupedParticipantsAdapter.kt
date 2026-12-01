@@ -24,7 +24,8 @@ sealed class GroupedItem {
 
 class GroupedParticipantsAdapter(
     private val onApprove: (Ticket) -> Unit,
-    private val onReject:  (Ticket) -> Unit
+    private val onReject:  (Ticket) -> Unit,
+    private val onEventHeaderClick: ((eventId: String, eventTitle: String) -> Unit)? = null
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     private val items = mutableListOf<GroupedItem>()
@@ -86,6 +87,17 @@ class GroupedParticipantsAdapter(
             b.tvSectionTitle.text = header.eventTitle
             b.tvSectionMeta.text  = "${header.category} • ${header.count} peserta"
             b.tvSectionCount.text = header.count.toString()
+
+            // Klik header → buka ManageParticipantsActivity untuk event ini
+            if (onEventHeaderClick != null) {
+                b.ivHeaderArrow.visibility = View.VISIBLE
+                b.layoutSectionHeader.setOnClickListener {
+                    onEventHeaderClick.invoke(header.eventId, header.eventTitle)
+                }
+            } else {
+                b.ivHeaderArrow.visibility = View.GONE
+                b.layoutSectionHeader.setOnClickListener(null)
+            }
         }
     }
 
