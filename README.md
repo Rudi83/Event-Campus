@@ -14,13 +14,13 @@
   <img src="https://img.shields.io/badge/Language-Kotlin-7F52FF?logo=kotlin&logoColor=white" />
   <img src="https://img.shields.io/badge/Min%20SDK-API%2024%20(Android%207.0)-orange" />
   <img src="https://img.shields.io/badge/Target%20SDK-API%2037-blue" />
-  <img src="https://img.shields.io/badge/Version-1.0-success" />
+  <img src="https://img.shields.io/badge/Version-1.1-success" />
   <img src="https://img.shields.io/badge/UI-Material%20Design%203-6750A4?logo=materialdesign&logoColor=white" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/Rudi83/Event-Campus/releases/download/v1.0/EventKampus-v1.0.apk">
-    <img src="https://img.shields.io/badge/⬇️%20Download%20APK-EventKampus%20v1.0-0D47A1?style=for-the-badge" />
+  <a href="https://github.com/Rudi83/Event-Campus/releases/latest">
+    <img src="https://img.shields.io/badge/⬇️%20Download%20APK-EventKampus%20v1.1-0D47A1?style=for-the-badge" />
   </a>
 </p>
 
@@ -30,59 +30,75 @@
 
 **EventKampus** adalah aplikasi mobile Android yang memudahkan mahasiswa UNIMAL menemukan, mendaftar, dan mengikuti berbagai kegiatan kampus — seminar, workshop, lomba, dan kepanitiaan — langsung dari smartphone.
 
+Aplikasi ini memiliki dua peran: **Admin** yang mengelola kegiatan dan menyetujui pendaftar, serta **Mahasiswa** yang mendaftar dan mengikuti kegiatan.
+
 > Proyek Akhir Mata Kuliah **Pemrograman Mobile**  
-> Teknik Informatika — Universitas Malikussaleh (UNIMAL)  
+> Program Studi Teknik Informatika — Universitas Malikussaleh (UNIMAL)  
 > Semester 5 — 2026
-
----
-
-## 📱 Screenshot
-
-| Beranda | Eksplorasi | Detail Event |
-|:---:|:---:|:---:|
-| ![Home](https://via.placeholder.com/160x320/0D47A1/FFFFFF?text=Beranda) | ![Explore](https://via.placeholder.com/160x320/1565C0/FFFFFF?text=Eksplorasi) | ![Detail](https://via.placeholder.com/160x320/0A2463/FFFFFF?text=Detail) |
-
-| Tiket & QR | Profil Admin | Profil User |
-|:---:|:---:|:---:|
-| ![Ticket](https://via.placeholder.com/160x320/FF8F00/FFFFFF?text=E-Tiket) | ![Admin](https://via.placeholder.com/160x320/0D47A1/FFFFFF?text=Admin) | ![User](https://via.placeholder.com/160x320/1565C0/FFFFFF?text=User) |
 
 ---
 
 ## ✨ Fitur Aplikasi
 
-### 👤 Mahasiswa (User)
-| # | Fitur | Keterangan |
-|---|---|---|
-| 1 | 🔐 **Autentikasi** | Register & login akun mahasiswa dengan validasi lengkap |
-| 2 | 🏠 **Beranda** | Daftar kegiatan terbaru, filter kategori, hero banner |
-| 3 | 🔍 **Eksplorasi** | Pencarian teks + filter kategori, format, harga, kuota & sorting |
-| 4 | 📋 **Detail Kegiatan** | Info lengkap: pemateri, lokasi, fasilitas, syarat & ketentuan |
-| 5 | 📝 **Pendaftaran** | Form registrasi dengan validasi nama, NIM, HP format Indonesia |
-| 6 | 🎟️ **E-Tiket + QR Code** | Tiket digital dengan QR Code presensi unik |
-| 7 | 🗺️ **Peta Lokasi** | Navigasi ke lokasi kegiatan via Google Maps |
-| 8 | 🔔 **Notifikasi** | Konfirmasi pendaftaran & pengingat jadwal kegiatan |
-| 9 | 🌐 **Portal UNIMAL** | Akses website kampus langsung dalam aplikasi (WebView) |
-| 10 | 👤 **Profil** | Statistik event diikuti, poin SKP, dan e-sertifikat |
-| 11 | 🌙 **Dark Mode** | Mendukung mode gelap sistem Android |
+### 👤 Mahasiswa
+| Fitur | Keterangan |
+|---|---|
+| 🔐 **Autentikasi** | Register dengan validasi lengkap (NIM angka, format HP Indonesia, email valid), login, hapus akun |
+| 🏠 **Beranda** | Daftar kegiatan terbaru dengan filter kategori |
+| 🔍 **Eksplorasi** | Cari kegiatan + filter kategori, format (online/offline), harga, kuota, dan sorting |
+| 📋 **Detail Kegiatan** | Info lengkap: pemateri, waktu, lokasi, fasilitas, syarat & ketentuan |
+| 📝 **Pendaftaran** | Form daftar kegiatan — status awal "Menunggu" hingga disetujui admin |
+| 🎟️ **E-Tiket + QR Code** | Tiket digital dengan QR Code presensi setelah pendaftaran disetujui |
+| 🗺️ **Peta Lokasi** | Buka Google Maps / Maps browser untuk navigasi ke lokasi kegiatan |
+| 🔔 **Notifikasi Lokal** | Konfirmasi pendaftaran & pengingat jadwal kegiatan |
+| 🌐 **Portal UNIMAL** | Akses website kampus langsung dalam aplikasi (WebView) |
+| 👤 **Profil** | Statistik event diikuti, poin SKP, e-sertifikat |
+| 🌙 **Dark Mode** | Adaptif mengikuti mode gelap sistem Android |
 
-### 🛡️ Admin (Nasyiruddin)
-| # | Fitur | Keterangan |
-|---|---|---|
-| 1 | ➕ **Tambah Kegiatan** | Form lengkap: judul, kategori, pemateri, kuota, harga, deskripsi |
-| 2 | ✏️ **Edit Kegiatan** | Ubah semua data kegiatan yang sudah dibuat |
-| 3 | 🗑️ **Hapus Kegiatan** | Hapus kegiatan dari database dengan konfirmasi |
-| 4 | 👁️ **Badge Admin** | Identitas admin terlihat jelas di halaman profil |
+### 🛡️ Admin
+| Fitur | Keterangan |
+|---|---|
+| ➕ **Tambah Kegiatan** | Form lengkap dengan upload banner, kategori, kuota, harga, waktu otomatis dari date picker |
+| ✏️ **Edit Kegiatan** | Ubah semua data kegiatan yang sudah ada |
+| 🗑️ **Hapus Kegiatan** | Hapus permanen dengan konfirmasi dialog |
+| 📋 **Kelola Peserta** | Lihat daftar pendaftar per event (tab Kelola) |
+| ✅ **Setujui / Tolak** | Approve → kuota bertambah; Tolak → kuota dikembalikan jika sebelumnya disetujui |
+| 🗺️ **Pilih Lokasi dari Maps** | Peta interaktif OpenStreetMap untuk memilih lokasi presisi |
+| 📤 **Ekspor Nomor WA** | Unduh daftar nomor WhatsApp peserta per event |
+| 🔗 **Link Sertifikat** | Input link Google Drive sertifikat per event |
 
 ---
 
 ## 🔑 Akun Demo
 
-> Ketuk baris akun di halaman login untuk mengisi otomatis
+> Di halaman login, ketuk baris akun untuk mengisi otomatis
 
 | Role | Email | Password |
 |---|---|---|
 | 🛡️ **Admin** | nasyir@mhs.unimal.ac.id | password123 |
 | 👤 **User** | sarah@mhs.unimal.ac.id | password123 |
+
+---
+
+## 🔄 Alur Pendaftaran
+
+```
+Mahasiswa daftar kegiatan
+        ↓
+  Status: Menunggu
+  (kuota belum terhitung)
+        ↓
+  Admin tinjau di tab Kelola
+        ↓
+   ┌────┴────┐
+Setujui     Tolak
+   ↓           ↓
+Status:     Status:
+Disetujui   Ditolak
+Kuota -1    Kuota tetap
+E-Tiket
+terbit
+```
 
 ---
 
@@ -103,20 +119,23 @@ EventKampus/
 │   ├── register/     → RegisterEventActivity
 │   ├── ticket/       → TicketDetailActivity
 │   ├── tickets/      → MyTicketsFragment
+│   ├── admin/        → AdminParticipantsFragment, ManageParticipantsActivity
 │   ├── manage/       → AddEditEventActivity
 │   ├── profile/      → ProfileFragment
+│   ├── certificate/  → MyCertificatesActivity
 │   └── web/          → CampusWebActivity
-└── util/             → NotificationHelper, QrCodeGenerator
+└── util/             → NotificationHelper, QrCodeGenerator, SkpHelper
 ```
 
 | Komponen | Teknologi |
 |---|---|
 | Bahasa | Kotlin |
-| UI Framework | Material Design 3 + ViewBinding |
+| UI | Material Design 3 + ViewBinding |
 | Database | SQLite (tanpa Room/ORM) |
 | Session | SharedPreferences |
 | Notifikasi | NotificationCompat (lokal) |
-| Peta | Google Maps Intent |
+| Peta Navigasi | Google Maps Intent |
+| Peta Picker | OpenStreetMap + Leaflet.js (WebView) |
 | Web | Android WebView |
 | Min SDK | API 24 — Android 7.0 Nougat |
 | Target SDK | API 37 |
@@ -125,63 +144,54 @@ EventKampus/
 
 ## 📦 Download & Instalasi
 
-### Download APK langsung
-👉 **[EventKampus-v1.0.apk](https://github.com/Rudi83/Event-Campus/releases/download/v1.0/EventKampus-v1.0.apk)**
+### Download APK
+👉 **[Klik di sini untuk download APK terbaru](https://github.com/Rudi83/Event-Campus/releases/latest)**
 
 ### Langkah instalasi
-1. Download file APK di atas ke perangkat Android
-2. Buka file APK
-3. Jika muncul **"Install unknown apps"** → izinkan dari browser/file manager
+1. Download file `.apk` dari link di atas
+2. Buka file APK di perangkat Android
+3. Jika muncul **"Install unknown apps"** → izinkan dari browser atau file manager
 4. Ikuti proses instalasi
-5. Buka aplikasi → login dengan akun demo
+5. Buka aplikasi → gunakan akun demo untuk mencoba
 
-> **Requirement:** Android 7.0 (Nougat) atau lebih baru
+> **Minimum:** Android 7.0 (Nougat / API 24) atau lebih baru
 
 ---
 
 ## 🚀 Build dari Source
 
 ```bash
-# 1. Clone repository
+# Clone repository
 git clone https://github.com/Rudi83/Event-Campus.git
 
-# 2. Buka di Android Studio
-#    File → Open → pilih folder Event-Campus
+# Buka di Android Studio
+# File → Open → pilih folder Event-Campus
 
-# 3. Tunggu Gradle sync selesai
-
-# 4. Run (Shift+F10 atau klik ▶)
+# Tunggu Gradle sync, lalu Run (Shift+F10)
 ```
 
-**Requirement:**
-- Android Studio Ladybug 2024.2+
-- JDK 11+
-- Android SDK API 24–37
+**Requirement:** Android Studio Ladybug 2024.2+ · JDK 11+ · Android SDK API 24–37
 
 ---
 
 ## 📋 Riwayat Versi
 
-| Versi | Tanggal | Perubahan |
+| Versi | Tanggal | Ringkasan |
 |---|---|---|
-| **v1.0** | November 2026 | Rilis pertama — fitur lengkap CRUD, tiket, notifikasi, Maps, WebView, role admin/user |
+| **v1.1** | November 2026 | Perbaikan scroll keyboard, kuota pending approval, kelola peserta per event, hapus akun, upload banner, dark mode, icon baru |
+| **v1.0** | November 2026 | Rilis pertama — CRUD kegiatan, e-tiket QR, notifikasi, Maps, WebView, role admin/user |
 
 ---
 
 ## 👨‍💻 Developer
 
-<p>
-  <b>Nasyiruddin</b><br/>
-  NIM: 240170050<br/>
-  Program Studi: Teknik Informatika<br/>
-  Universitas Malikussaleh (UNIMAL)<br/>
-  <br/>
-  📧 nasyir@mhs.unimal.ac.id<br/>
-  Mata Kuliah: Pemrograman Mobile — Semester 5, 2026
-</p>
+**Nasyiruddin**  
+NIM: 240170050 · Teknik Informatika  
+Universitas Malikussaleh (UNIMAL)  
+📧 nasyir@mhs.unimal.ac.id  
+
+> Mata Kuliah: Pemrograman Mobile — Semester 5, 2026
 
 ---
 
-<p align="center">
-  Dibuat dengan ❤️ untuk UNIMAL &nbsp;•&nbsp; EventKampus v1.0 &nbsp;•&nbsp; 2026
-</p>
+<p align="center">Dibuat dengan ❤️ untuk UNIMAL &nbsp;•&nbsp; EventKampus v1.1 &nbsp;•&nbsp; 2026</p>
