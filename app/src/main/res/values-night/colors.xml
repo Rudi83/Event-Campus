@@ -1,38 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Brand / Primary Colors (lebih terang agar kontras di background gelap) -->
-    <color name="primary">#75A7FF</color>
-    <color name="primary_dark">#0D47A1</color>
-    <color name="primary_light">#9CC2FF</color>
-    <color name="primary_container">#1A3A5C</color>
-    <color name="on_primary_container">#D6E4FF</color>
+    <!-- ── Brand Primary ── -->
+    <color name="primary">#60A5FA</color>
+    <color name="primary_dark">#1D4ED8</color>
+    <color name="primary_light">#93C5FD</color>
+    <color name="primary_container">#1E3A5F</color>
+    <color name="on_primary_container">#BFDBFE</color>
 
-    <!-- Accent / Secondary Colors -->
-    <color name="secondary">#FFB74D</color>
-    <color name="secondary_container">#3D2E00</color>
+    <!-- ── Brand Secondary ── -->
+    <color name="secondary">#FCD34D</color>
+    <color name="secondary_container">#2D2000</color>
 
-    <!-- Background & Surface (gelap) -->
-    <color name="background_light">#0F172A</color>
-    <color name="surface_card">#1E293B</color>
-    <color name="stroke_border">#334155</color>
+    <!-- ── Surfaces ── -->
+    <color name="background_light">#111827</color>
+    <color name="surface_card">#1F2937</color>
+    <color name="surface_elevated">#374151</color>
+    <color name="stroke_border">#374151</color>
 
-    <!-- Typography (terang agar terbaca di background gelap) -->
-    <color name="text_primary">#F1F5F9</color>
-    <color name="text_secondary">#94A3B8</color>
-    <color name="text_tertiary">#64748B</color>
+    <!-- ── Typography ── -->
+    <color name="text_primary">#F9FAFB</color>
+    <color name="text_secondary">#9CA3AF</color>
+    <color name="text_tertiary">#6B7280</color>
 
-    <!-- Functional Badges (dipertahankan agar tetap mudah dikenali) -->
-    <color name="badge_free">#81C784</color>
-    <color name="badge_free_container">#1B3A1E</color>
-    <color name="badge_paid">#F59E0B</color>
-    <color name="badge_closed">#EF4444</color>
+    <!-- ── Status ── -->
+    <color name="badge_free">#34D399</color>
+    <color name="badge_free_container">#064E3B</color>
+    <color name="badge_paid">#FCD34D</color>
+    <color name="badge_closed">#F87171</color>
 
-    <!-- Error / Danger States (gelap) -->
-    <color name="error_background">#3B1414</color>
+    <!-- ── Category Colors ── -->
+    <color name="cat_seminar">#60A5FA</color>
+    <color name="cat_seminar_bg">#1E3A5F</color>
+    <color name="cat_workshop">#FCD34D</color>
+    <color name="cat_workshop_bg">#2D2000</color>
+    <color name="cat_lomba">#A78BFA</color>
+    <color name="cat_lomba_bg">#2E1065</color>
+    <color name="cat_kepanitiaan">#34D399</color>
+    <color name="cat_kepanitiaan_bg">#064E3B</color>
+    <color name="cat_other">#9CA3AF</color>
+    <color name="cat_other_bg">#374151</color>
+
+    <!-- ── Functional ── -->
+    <color name="error_background">#450A0A</color>
     <color name="error_stroke">#7F1D1D</color>
     <color name="error_text">#FCA5A5</color>
-    <color name="danger_text">#EF4444</color>
-    <color name="danger_container">#3B1414</color>
+    <color name="danger_text">#F87171</color>
+    <color name="danger_container">#450A0A</color>
+    <color name="warning_soft">#2D2000</color>
+    <color name="warning_text">#FCD34D</color>
+    <color name="warning_icon">#FCD34D</color>
+    <color name="success_soft">#064E3B</color>
+    <color name="primary_soft">#1E3A5F</color>
 
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>

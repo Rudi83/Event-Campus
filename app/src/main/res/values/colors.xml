@@ -1,47 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Brand / Primary Colors (Navy Academic) -->
-    <color name="primary">#0D47A1</color>
-    <color name="primary_dark">#002171</color>
-    <color name="primary_light">#5472D3</color>
-    <color name="primary_container">#E3F2FD</color>
-    <color name="on_primary_container">#0A2540</color>
+    <!-- ── Brand Primary (Navy) ── -->
+    <color name="primary">#1A56DB</color>
+    <color name="primary_dark">#1E40AF</color>
+    <color name="primary_light">#3B82F6</color>
+    <color name="primary_container">#EFF6FF</color>
+    <color name="on_primary_container">#1E3A5F</color>
 
-    <!-- Accent / Secondary Colors (Action Orange) -->
-    <color name="secondary">#FF8F00</color>
-    <color name="secondary_container">#FFF3E0</color>
+    <!-- ── Brand Secondary (Amber) ── -->
+    <color name="secondary">#F59E0B</color>
+    <color name="secondary_container">#FFFBEB</color>
 
-    <!-- Background & Surface -->
-    <color name="background_light">#F8FAFC</color>
+    <!-- ── Surfaces ── -->
+    <color name="background_light">#F9FAFB</color>
     <color name="surface_card">#FFFFFF</color>
-    <color name="stroke_border">#E2E8F0</color>
+    <color name="surface_elevated">#F3F4F6</color>
+    <color name="stroke_border">#E5E7EB</color>
 
-    <!-- Typography -->
-    <color name="text_primary">#0F172A</color>
-    <color name="text_secondary">#64748B</color>
-    <color name="text_tertiary">#94A3B8</color>
+    <!-- ── Typography ── -->
+    <color name="text_primary">#111827</color>
+    <color name="text_secondary">#6B7280</color>
+    <color name="text_tertiary">#9CA3AF</color>
 
-    <!-- Functional Badges -->
-    <color name="badge_free">#2E7D32</color>
-    <color name="badge_free_container">#E8F5E9</color>
+    <!-- ── Status / Badges ── -->
+    <color name="badge_free">#059669</color>
+    <color name="badge_free_container">#ECFDF5</color>
     <color name="badge_paid">#D97706</color>
     <color name="badge_closed">#DC2626</color>
 
-    <!-- Error / Danger States -->
-    <color name="error_background">#FEE2E2</color>
-    <color name="error_stroke">#FCA5A5</color>
-    <color name="error_text">#991B1B</color>
-    <color name="danger_text">#D32F2F</color>
-    <color name="danger_container">#FFEBEE</color>
+    <!-- ── Category Colors ── -->
+    <color name="cat_seminar">#1A56DB</color>
+    <color name="cat_seminar_bg">#EFF6FF</color>
+    <color name="cat_workshop">#D97706</color>
+    <color name="cat_workshop_bg">#FFFBEB</color>
+    <color name="cat_lomba">#7C3AED</color>
+    <color name="cat_lomba_bg">#F5F3FF</color>
+    <color name="cat_kepanitiaan">#059669</color>
+    <color name="cat_kepanitiaan_bg">#ECFDF5</color>
+    <color name="cat_other">#6B7280</color>
+    <color name="cat_other_bg">#F3F4F6</color>
+
+    <!-- ── Functional ── -->
+    <color name="error_background">#FEF2F2</color>
+    <color name="error_stroke">#FECACA</color>
+    <color name="error_text">#B91C1C</color>
+    <color name="danger_text">#DC2626</color>
+    <color name="danger_container">#FEF2F2</color>
+    <color name="warning_soft">#FFFBEB</color>
+    <color name="warning_text">#92400E</color>
+    <color name="warning_icon">#F59E0B</color>
+    <color name="success_soft">#ECFDF5</color>
+    <color name="primary_soft">#EFF6FF</color>
 
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-
-    <!-- Extra accent untuk UI modern -->
-    <color name="surface_elevated">#F1F5F9</color>
-    <color name="primary_soft">#EEF4FF</color>
-    <color name="success_soft">#E8F5E9</color>
-    <color name="warning_soft">#FFF8E1</color>
-    <color name="warning_text">#92400E</color>
-    <color name="warning_icon">#F59E0B</color>
 </resources>
