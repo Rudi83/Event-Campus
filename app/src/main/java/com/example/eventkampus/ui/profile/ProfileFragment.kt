@@ -224,7 +224,7 @@ class ProfileFragment : Fragment() {
         binding.menuHelp.setOnClickListener {
             AlertDialog.Builder(requireContext())
                 .setTitle("Tentang EventCampus")
-                .setMessage("EventCampus v1.0\nAplikasi Informasi dan Pendaftaran Kegiatan Kampus Berbasis Android.\n\nDibuat Oleh Nasyiruddin untuk Pemrograman Mobile - Universitas Malikussaleh (UNIMAL).")
+                .setMessage("EventCampus v1.1\nAplikasi Informasi dan Pendaftaran Kegiatan Kampus Berbasis Android.\n\nDibuat Oleh Nasyiruddin untuk Pemrograman Mobile - Universitas Malikussaleh (UNIMAL).")
                 .setPositiveButton("Tutup", null)
                 .show()
         }
