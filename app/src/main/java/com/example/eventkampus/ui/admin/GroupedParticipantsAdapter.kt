@@ -16,7 +16,10 @@ sealed class GroupedItem {
         val eventId: String,
         val eventTitle: String,
         val category: String,
-        val count: Int
+        val count: Int,
+        val countPending: Int = 0,
+        val countApproved: Int = 0,
+        val countRejected: Int = 0
     ) : GroupedItem()
 
     data class ParticipantItem(val ticket: Ticket) : GroupedItem()
@@ -37,7 +40,6 @@ class GroupedParticipantsAdapter(
 
     fun submitGrouped(grouped: Map<String, List<Ticket>>, allEvents: List<com.example.eventkampus.data.model.Event>) {
         items.clear()
-        // Urutkan event berdasarkan urutan di allEvents
         val eventOrder = allEvents.associate { it.id to it }
 
         grouped.entries
@@ -49,10 +51,14 @@ class GroupedParticipantsAdapter(
                         eventId    = eventId,
                         eventTitle = tickets.firstOrNull()?.eventTitle ?: "Kegiatan",
                         category   = tickets.firstOrNull()?.eventCategory ?: "",
-                        count      = tickets.size
+                        count      = tickets.size,
+                        countPending  = tickets.count { it.status == "Terdaftar" },
+                        countApproved = tickets.count { it.status == "Disetujui" },
+                        countRejected = tickets.count { it.status == "Ditolak" }
                     )
                 )
-                tickets.forEach { items.add(GroupedItem.ParticipantItem(it)) }
+                // TIDAK menambahkan ParticipantItem — peserta hanya tampil
+                // setelah header diklik dan membuka ManageParticipantsActivity
             }
         notifyDataSetChanged()
     }
@@ -85,8 +91,18 @@ class GroupedParticipantsAdapter(
 
         fun bind(header: GroupedItem.Header) {
             b.tvSectionTitle.text = header.eventTitle
-            b.tvSectionMeta.text  = "${header.category} • ${header.count} peserta"
+            b.tvSectionMeta.text  = "${header.category} • ${header.count} pendaftar"
             b.tvSectionCount.text = header.count.toString()
+
+            // Mini stats
+            b.tvStatPending.text = "${header.countPending} Menunggu"
+            b.tvStatPending.visibility = if (header.countPending > 0) View.VISIBLE else View.GONE
+
+            b.tvStatApproved.text = "${header.countApproved} Disetujui"
+            b.tvStatApproved.visibility = if (header.countApproved > 0) View.VISIBLE else View.GONE
+
+            b.tvStatRejected.text = "${header.countRejected} Ditolak"
+            b.tvStatRejected.visibility = if (header.countRejected > 0) View.VISIBLE else View.GONE
 
             // Klik header → buka ManageParticipantsActivity untuk event ini
             if (onEventHeaderClick != null) {
