@@ -80,8 +80,6 @@
 
         </LinearLayout>
 
-        </LinearLayout>
-
         <!-- 1. Row Filter Kategori & Status (Horizontal) -->
         <HorizontalScrollView
             android:layout_width="match_parent"
