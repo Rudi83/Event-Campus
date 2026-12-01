@@ -254,6 +254,50 @@ class ProfileFragment : Fragment() {
                 .setNegativeButton("Batal", null)
                 .show()
         }
+
+        binding.btnDeleteAccount.setOnClickListener {
+            val currentUser = authRepository.getCurrentUser()
+            // Akun seed tidak bisa dihapus
+            if (currentUser?.id == "USR-001" || currentUser?.id == "USR-002") {
+                AlertDialog.Builder(requireContext())
+                    .setTitle("Tidak Dapat Dihapus")
+                    .setMessage("Akun demo bawaan aplikasi tidak dapat dihapus.")
+                    .setPositiveButton("OK", null)
+                    .show()
+                return@setOnClickListener
+            }
+            AlertDialog.Builder(requireContext())
+                .setTitle("Hapus Akun?")
+                .setMessage(
+                    "Akun \"${currentUser?.namaLengkap}\" akan dihapus permanen.\n\n" +
+                    "Seluruh data pendaftaran kegiatan terkait akun ini juga akan hilang. " +
+                    "Tindakan ini tidak dapat dibatalkan."
+                )
+                .setPositiveButton("Ya, Hapus Akun") { _, _ ->
+                    val success = authRepository.deleteCurrentAccount()
+                    if (success) {
+                        Toast.makeText(
+                            requireContext(),
+                            "Akun berhasil dihapus.",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                        startActivity(
+                            Intent(requireContext(), LoginActivity::class.java).apply {
+                                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                            }
+                        )
+                        activity?.finish()
+                    } else {
+                        Toast.makeText(
+                            requireContext(),
+                            "Gagal menghapus akun.",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
+                .setNegativeButton("Batal", null)
+                .show()
+        }
     }
 
     /**

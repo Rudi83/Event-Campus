@@ -250,6 +250,24 @@ class AuthRepository private constructor(context: Context) {
         sessionManager.clearSession()
     }
 
+    /**
+     * Hapus akun yang sedang login dari daftar pengguna.
+     * Akun seed (USR-001, USR-002) tidak bisa dihapus.
+     * Return true jika berhasil.
+     */
+    fun deleteCurrentAccount(): Boolean {
+        val current = sessionManager.getCurrentUser() ?: return false
+        // Lindungi akun seed dari penghapusan
+        if (current.id == "USR-001" || current.id == "USR-002") return false
+        val users = getAllRegisteredUsers().toMutableList()
+        val removed = users.removeIf { it.id == current.id }
+        if (removed) {
+            saveUsersList(users)
+            sessionManager.clearSession()
+        }
+        return removed
+    }
+
     companion object {
         private const val PREF_USERS = "event_kampus_registered_users"
         private const val KEY_USERS_LIST = "users_list_json"
