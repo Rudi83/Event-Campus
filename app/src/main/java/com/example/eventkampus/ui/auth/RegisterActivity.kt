@@ -28,7 +28,12 @@ class RegisterActivity : AppCompatActivity() {
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(0, 0, 0, systemBars.bottom)
+            val imeInsets = insets.getInsets(WindowInsetsCompat.Type.ime())
+            v.setPadding(0, 0, 0, maxOf(systemBars.bottom, imeInsets.bottom))
+            binding.scrollViewRegister.setPadding(
+                0, 0, 0,
+                if (imeInsets.bottom > 0) imeInsets.bottom + 16 else 0
+            )
             insets
         }
 

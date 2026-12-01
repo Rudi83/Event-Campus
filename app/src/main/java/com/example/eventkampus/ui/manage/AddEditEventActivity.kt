@@ -79,7 +79,14 @@ class AddEditEventActivity : AppCompatActivity() {
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(0, 0, 0, systemBars.bottom)
+            val imeInsets = insets.getInsets(WindowInsetsCompat.Type.ime())
+            // Padding bottom = max antara system bar dan keyboard tingginya
+            val bottomPadding = maxOf(systemBars.bottom, imeInsets.bottom)
+            v.setPadding(0, 0, 0, bottomPadding)
+            binding.scrollViewAddEdit.setPadding(
+                0, 0, 0,
+                if (imeInsets.bottom > 0) imeInsets.bottom + 16 else 0
+            )
             insets
         }
 
@@ -572,7 +579,6 @@ class AddEditEventActivity : AppCompatActivity() {
         binding.tilEventCategory.error = null
         binding.tilEventOrganizer.error = null
         binding.tilEventSpeaker.error = null
-        binding.tilEventDateTime.error = null
         binding.tilEventLocation.error = null
         binding.tilEventQuota.error = null
         binding.tilEventPrice.error = null
