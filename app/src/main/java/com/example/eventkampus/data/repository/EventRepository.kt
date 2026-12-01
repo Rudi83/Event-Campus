@@ -112,16 +112,46 @@ class EventRepository private constructor(context: Context) {
             participantProdi = prodi,
             qrToken = qrToken,
             registeredDate = currentDate,
-            status = "Terdaftar",
+            status = "Menunggu",  // Kuota baru terhitung setelah admin setujui
             price = freshEvent.price
         )
 
-        // Increment count di SQLite
-        dbHelper.incrementRegisteredCount(freshEvent.id)
+        // JANGAN increment dulu — tunggu admin approve
+        // dbHelper.incrementRegisteredCount(freshEvent.id)
         // Simpan tiket di SQLite
         dbHelper.insertTicket(ticket)
 
         return ticket
+    }
+
+    /**
+     * Admin MENYETUJUI pendaftar → ubah status jadi "Disetujui" + increment kuota
+     */
+    fun approveTicket(ticketId: String): Boolean {
+        val ticket = dbHelper.getTicketById(ticketId) ?: return false
+        val updated = dbHelper.updateTicketStatus(ticketId, "Disetujui") > 0
+        if (updated) {
+            // Baru increment registeredCount sekarang
+            dbHelper.incrementRegisteredCount(ticket.eventId)
+        }
+        return updated
+    }
+
+    /**
+     * Admin MENOLAK pendaftar → ubah status jadi "Ditolak"
+     * Kuota tidak perlu dikembalikan karena belum pernah dihitung
+     * (hanya increment saat disetujui).
+     * Jika sebelumnya sudah "Disetujui" lalu diubah tolak → decrement kuota
+     */
+    fun rejectTicket(ticketId: String): Boolean {
+        val ticket = dbHelper.getTicketById(ticketId) ?: return false
+        val wasApproved = ticket.status == "Disetujui" || ticket.status == "Hadir"
+        val updated = dbHelper.updateTicketStatus(ticketId, "Ditolak") > 0
+        if (updated && wasApproved) {
+            // Kembalikan kuota karena sebelumnya sudah dihitung
+            dbHelper.decrementRegisteredCount(ticket.eventId)
+        }
+        return updated
     }
 
     /**

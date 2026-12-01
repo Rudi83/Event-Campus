@@ -39,13 +39,13 @@
             android:name=".ui.auth.RegisterActivity"
             android:exported="false"
             android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize" />
+            android:windowSoftInputMode="adjustPan" />
 
         <!-- Main Dashboard -->
         <activity
             android:name=".MainActivity"
             android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
+            android:windowSoftInputMode="adjustPan" />
 
         <!-- Event Details -->
         <activity
@@ -58,14 +58,14 @@
             android:name=".ui.manage.AddEditEventActivity"
             android:exported="false"
             android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize" />
+            android:windowSoftInputMode="adjustPan" />
 
         <!-- Event Registration Form -->
         <activity
             android:name=".ui.register.RegisterEventActivity"
             android:exported="false"
             android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize" />
+            android:windowSoftInputMode="adjustPan" />
 
         <!-- Ticket & Slip View -->
         <activity

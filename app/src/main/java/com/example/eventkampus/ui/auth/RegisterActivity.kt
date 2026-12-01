@@ -10,7 +10,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.example.eventkampus.MainActivity
 import com.example.eventkampus.data.repository.AuthRepository
 import com.example.eventkampus.databinding.ActivityRegisterBinding
 
@@ -226,14 +225,14 @@ class RegisterActivity : AppCompatActivity() {
         result.onSuccess { user ->
             Toast.makeText(
                 this,
-                "Pendaftaran berhasil! Selamat datang, ${user.namaLengkap}",
+                "Pendaftaran berhasil! Silakan login dengan akun baru Anda.",
                 Toast.LENGTH_LONG
             ).show()
-            startActivity(
-                Intent(this, MainActivity::class.java).apply {
-                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                }
-            )
+            // Kembali ke halaman Login, bukan langsung ke MainActivity
+            val intent = Intent(this, com.example.eventkampus.ui.auth.LoginActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+            }
+            startActivity(intent)
             finish()
         }.onFailure { exception ->
             val errorMsg = exception.message ?: "Pendaftaran gagal. Silakan coba kembali."

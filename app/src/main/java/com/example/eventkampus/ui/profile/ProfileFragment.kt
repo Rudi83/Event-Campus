@@ -254,19 +254,6 @@ class ProfileFragment : Fragment() {
                 .setNegativeButton("Batal", null)
                 .show()
         }
-
-        binding.btnResetData.setOnClickListener {
-            AlertDialog.Builder(requireContext())
-                .setTitle("Reset Data Tiket?")
-                .setMessage("Apakah Anda yakin ingin mereset seluruh tiket pendaftaran yang tersimpan di perangkat ini?")
-                .setPositiveButton("Ya, Reset") { _, _ ->
-                    eventRepository.clearAllTickets()
-                    setupProfileData()
-                    Toast.makeText(requireContext(), "Data tiket berhasil direset.", Toast.LENGTH_SHORT).show()
-                }
-                .setNegativeButton("Batal", null)
-                .show()
-        }
     }
 
     /**

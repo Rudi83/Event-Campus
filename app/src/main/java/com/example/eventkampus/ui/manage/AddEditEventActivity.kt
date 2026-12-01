@@ -4,6 +4,7 @@ import android.app.Activity
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.widget.ArrayAdapter
 import android.widget.Toast
@@ -37,6 +38,22 @@ class AddEditEventActivity : AppCompatActivity() {
 
     // Koordinat lokasi dari Maps (opsional, untuk info saja)
     private var pickedLatLng: Pair<Double, Double>? = null
+
+    // URI gambar banner yang dipilih dari galeri (null = tidak ada / pakai default)
+    private var bannerUri: Uri? = null
+
+    // Launcher ke galeri untuk pilih banner
+    private val bannerPickerLauncher = registerForActivityResult(
+        ActivityResultContracts.GetContent()
+    ) { uri: Uri? ->
+        if (uri != null) {
+            bannerUri = uri
+            binding.ivBannerPreview.setImageURI(uri)
+            binding.ivBannerPreview.visibility = View.VISIBLE
+            binding.layoutBannerPlaceholder.visibility = View.GONE
+            binding.btnRemoveBanner.visibility = View.VISIBLE
+        }
+    }
 
     // Launcher ke LocationPickerActivity
     private val locationPickerLauncher = registerForActivityResult(
@@ -89,8 +106,19 @@ class AddEditEventActivity : AppCompatActivity() {
 
     private fun setupCategoryDropdown() {
         val categories = listOf(
-            "Seminar", "Workshop", "Lomba", "Kepanitiaan",
-            "Webinar", "Kuliah Umum", "Pelatihan"
+            "Seminar",
+            "Workshop",
+            "Lomba",
+            "Kepanitiaan",
+            "Webinar",
+            "Kuliah Umum",
+            "Pelatihan",
+            "Konferensi",
+            "Pameran",
+            "Bakti Sosial",
+            "Olahraga",
+            "Seni & Budaya",
+            "Lainnya"
         )
         binding.actvEventCategory.setAdapter(
             ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, categories)
@@ -108,7 +136,6 @@ class AddEditEventActivity : AppCompatActivity() {
         binding.actvEventCategory.setText(event.category, false)
         binding.etEventOrganizer.setText(event.organizer)
         binding.etEventSpeaker.setText(event.speaker)
-        binding.etEventDateTime.setText(event.dateTime)
         binding.etEventLocation.setText(event.location)
 
         if (event.isOnline) binding.rbFormatOnline.isChecked = true
@@ -145,6 +172,18 @@ class AddEditEventActivity : AppCompatActivity() {
             if (!isSaveInProgress) saveEvent()
         }
 
+        // ── Banner picker ─────────────────────────────────────────────────────
+        binding.frameBanner.setOnClickListener {
+            bannerPickerLauncher.launch("image/*")
+        }
+        binding.btnRemoveBanner.setOnClickListener {
+            bannerUri = null
+            binding.ivBannerPreview.setImageURI(null)
+            binding.ivBannerPreview.visibility = View.GONE
+            binding.layoutBannerPlaceholder.visibility = View.VISIBLE
+            binding.btnRemoveBanner.visibility = View.GONE
+        }
+
         // ── Format Pelaksanaan → tampilkan/sembunyikan lokasi ─────────────────
         updateLocationVisibility() // set state awal
         binding.rgEventFormat.setOnCheckedChangeListener { _, _ ->
@@ -156,15 +195,8 @@ class AddEditEventActivity : AppCompatActivity() {
             openMapsForLocationPick()
         }
 
-        // Field tanggal/waktu kegiatan (teks deskriptif) → DateTimePicker → isi otomatis
-        binding.etEventDateTime.isFocusable = false
-        binding.etEventDateTime.isClickable = true
-        binding.etEventDateTime.setOnClickListener {
-            showDateTimePicker(isStart = null) { displayText, _ ->
-                binding.etEventDateTime.setText(displayText)
-                binding.tilEventDateTime.error = null
-            }
-        }
+        // Field tanggal/waktu deskriptif diisi otomatis dari syncDateTimeDisplay()
+        // Tidak ada field etEventDateTime lagi — sudah dihapus
 
         // Waktu mulai event (epoch)
         binding.etEventStartTime.isFocusable = false
@@ -284,31 +316,35 @@ class AddEditEventActivity : AppCompatActivity() {
     }
 
     /**
-     * Jika start dan end sudah diisi, otomatis update field teks deskriptif
-     * dengan format: "Senin, 18 Nov 2026 • 09:00 - 12:30 WIB"
+     * Bangun string datetime deskriptif dari epoch start & end.
+     * Contoh: "Senin, 18 Nov 2026 • 09:00 - 12:30 WIB"
+     * Jika start belum diset, kembalikan string kosong.
      */
-    private fun syncDateTimeDisplay() {
-        if (pickedStartEpoch <= 0L || pickedEndEpoch <= 0L) return
-
+    private fun buildDateTimeDisplay(): String {
+        if (pickedStartEpoch <= 0L) return ""
         val calS = Calendar.getInstance().apply { timeInMillis = pickedStartEpoch }
-        val calE = Calendar.getInstance().apply { timeInMillis = pickedEndEpoch }
-
         val dayNames   = listOf("Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu")
-        val monthNames = listOf("Jan","Feb","Mar","Apr","Mei","Jun",
-                                "Jul","Agu","Sep","Okt","Nov","Des")
-
+        val monthNames = listOf("Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des")
         val dayName  = dayNames[calS.get(Calendar.DAY_OF_WEEK) - 1]
         val day      = calS.get(Calendar.DAY_OF_MONTH)
         val month    = monthNames[calS.get(Calendar.MONTH)]
         val year     = calS.get(Calendar.YEAR)
         val startT   = "%02d:%02d".format(calS.get(Calendar.HOUR_OF_DAY), calS.get(Calendar.MINUTE))
-        val endT     = "%02d:%02d".format(calE.get(Calendar.HOUR_OF_DAY), calE.get(Calendar.MINUTE))
-
-        val current = binding.etEventDateTime.text?.toString().orEmpty()
-        // Hanya update jika field masih kosong atau formatnya belum diisi manual
-        if (current.isEmpty() || current.matches(Regex(".+•.+-.+WIB"))) {
-            binding.etEventDateTime.setText("$dayName, $day $month $year • $startT - $endT WIB")
+        return if (pickedEndEpoch > 0L) {
+            val calE = Calendar.getInstance().apply { timeInMillis = pickedEndEpoch }
+            val endT = "%02d:%02d".format(calE.get(Calendar.HOUR_OF_DAY), calE.get(Calendar.MINUTE))
+            "$dayName, $day $month $year • $startT - $endT WIB"
+        } else {
+            "$dayName, $day $month $year • $startT WIB"
         }
+    }
+
+    /**
+     * syncDateTimeDisplay: sudah tidak diperlukan karena field etEventDateTime dihapus.
+     * Fungsi ini dibiarkan kosong untuk kompatibilitas pemanggilan yang ada.
+     */
+    private fun syncDateTimeDisplay() {
+        // Field teks datetime sudah dihapus dari layout — tidak ada yang perlu diupdate
     }
 
     private fun saveEvent() {
@@ -318,7 +354,8 @@ class AddEditEventActivity : AppCompatActivity() {
         val category = binding.actvEventCategory.text?.toString()?.trim().orEmpty()
         val organizer = binding.etEventOrganizer.text?.toString()?.trim().orEmpty()
         val speaker = binding.etEventSpeaker.text?.toString()?.trim().orEmpty()
-        val dateTime = binding.etEventDateTime.text?.toString()?.trim().orEmpty()
+        // dateTime diambil dari syncDateTimeDisplay atau epoch
+        val dateTime = buildDateTimeDisplay()
         val location = binding.etEventLocation.text?.toString()?.trim().orEmpty()
         val isOnline = binding.rbFormatOnline.isChecked
         val quotaStr = binding.etEventQuota.text?.toString()?.trim().orEmpty()
@@ -359,10 +396,7 @@ class AddEditEventActivity : AppCompatActivity() {
         }
 
         if (dateTime.isEmpty()) {
-            binding.tilEventDateTime.error = "Hari, tanggal, dan waktu wajib diisi"
-            hasError = true
-        } else if (dateTime.length < 8) {
-            binding.tilEventDateTime.error = "Format tanggal kurang lengkap"
+            binding.tilEventStartTime.error = "Waktu mulai wajib diisi"
             hasError = true
         }
 

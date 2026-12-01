@@ -73,6 +73,88 @@
 
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- 0. Upload Banner (Opsional, sebelum judul) -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="Banner Kegiatan (Opsional)"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp"
+                tools:ignore="HardcodedText" />
+
+            <!-- Area preview banner -->
+            <FrameLayout
+                android:id="@+id/frameBanner"
+                android:layout_width="match_parent"
+                android:layout_height="140dp"
+                android:layout_marginBottom="6dp"
+                android:background="@drawable/bg_banner_gradient"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground">
+
+                <!-- Placeholder icon + teks sebelum ada gambar -->
+                <LinearLayout
+                    android:id="@+id/layoutBannerPlaceholder"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:src="@drawable/ic_camera"
+                        android:contentDescription="@null"
+                        app:tint="#CCFFFFFF" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Ketuk untuk pilih gambar"
+                        android:textColor="#CCFFFFFF"
+                        android:textSize="12sp"
+                        tools:ignore="HardcodedText" />
+                </LinearLayout>
+
+                <!-- ImageView untuk menampilkan gambar yang dipilih -->
+                <ImageView
+                    android:id="@+id/ivBannerPreview"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="centerCrop"
+                    android:visibility="gone" />
+
+                <!-- Tombol hapus gambar -->
+                <ImageView
+                    android:id="@+id/btnRemoveBanner"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_gravity="top|end"
+                    android:layout_margin="8dp"
+                    android:background="@drawable/bg_badge_rounded"
+                    android:backgroundTint="#AA000000"
+                    android:contentDescription="@null"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_clear"
+                    android:visibility="gone"
+                    app:tint="@color/white" />
+
+            </FrameLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="18dp"
+                android:text="Format: JPG/PNG, maks. 2MB. Jika tidak diisi, banner default akan digunakan."
+                android:textColor="@color/text_tertiary"
+                android:textSize="11sp"
+                tools:ignore="HardcodedText" />
+
             <!-- 1. Judul Kegiatan -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilEventTitle"
@@ -155,32 +237,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textCapWords"
-                    android:textColor="@color/text_primary" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <!-- 5. Tanggal & Waktu Kegiatan -->
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tilEventDateTime"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="14dp"
-                android:hint="Hari, Tanggal &amp; Waktu Kegiatan *"
-                app:boxCornerRadiusBottomEnd="10dp"
-                app:boxCornerRadiusBottomStart="10dp"
-                app:boxCornerRadiusTopEnd="10dp"
-                app:boxCornerRadiusTopStart="10dp"
-                app:helperText="Ketuk untuk memilih dari kalender — terisi otomatis saat Start &amp; End diisi"
-                app:startIconDrawable="@drawable/ic_calendar">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etEventDateTime"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="none"
-                    android:focusable="false"
-                    android:focusableInTouchMode="false"
-                    android:cursorVisible="false"
                     android:textColor="@color/text_primary" />
             </com.google.android.material.textfield.TextInputLayout>
 

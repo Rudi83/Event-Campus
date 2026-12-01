@@ -378,6 +378,42 @@ class EventDatabaseHelper(context: Context) :
         updateEvent(updated)
     }
 
+    fun decrementRegisteredCount(eventId: String) {
+        val current = getEventById(eventId) ?: return
+        val newCount = (current.registeredCount - 1).coerceAtLeast(0)
+        val updated = current.copy(registeredCount = newCount)
+        updateEvent(updated)
+    }
+
+    fun getTicketById(ticketId: String): Ticket? {
+        val db = readableDatabase
+        val cursor = db.query(
+            TABLE_TICKETS, null,
+            "$COL_TICKET_ID = ?", arrayOf(ticketId),
+            null, null, null
+        )
+        cursor.use {
+            if (it.moveToFirst()) {
+                return Ticket(
+                    ticketId = it.getString(it.getColumnIndexOrThrow(COL_TICKET_ID)),
+                    eventId = it.getString(it.getColumnIndexOrThrow(COL_TICKET_EVENT_ID)),
+                    eventTitle = it.getString(it.getColumnIndexOrThrow(COL_TICKET_TITLE)),
+                    eventCategory = it.getString(it.getColumnIndexOrThrow(COL_TICKET_CATEGORY)),
+                    eventDateTime = it.getString(it.getColumnIndexOrThrow(COL_TICKET_DATE_TIME)),
+                    eventLocation = it.getString(it.getColumnIndexOrThrow(COL_TICKET_LOCATION)),
+                    participantName = it.getString(it.getColumnIndexOrThrow(COL_TICKET_NAME)),
+                    participantNim = it.getString(it.getColumnIndexOrThrow(COL_TICKET_NIM)),
+                    participantProdi = it.getString(it.getColumnIndexOrThrow(COL_TICKET_PRODI)),
+                    qrToken = it.getString(it.getColumnIndexOrThrow(COL_TICKET_QR)),
+                    registeredDate = it.getString(it.getColumnIndexOrThrow(COL_TICKET_DATE)),
+                    status = it.getString(it.getColumnIndexOrThrow(COL_TICKET_STATUS)),
+                    price = it.getDouble(it.getColumnIndexOrThrow(COL_TICKET_PRICE))
+                )
+            }
+        }
+        return null
+    }
+
     private fun cursorToEvent(cursor: Cursor): Event {
         val id = cursor.getString(cursor.getColumnIndexOrThrow(COL_EVENT_ID))
         val title = cursor.getString(cursor.getColumnIndexOrThrow(COL_EVENT_TITLE))
