@@ -11,36 +11,37 @@
         android:id="@+id/toolbarTicket"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/surface_card"
+        android:background="@color/primary"
         app:elevation="0dp"
         app:navigationIcon="@drawable/ic_arrow_back"
-        app:navigationIconTint="@color/text_primary"
-        app:title="Slip Pendaftaran"
-        app:titleTextColor="@color/text_primary" />
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/stroke_border" />
+        app:navigationIconTint="@color/white"
+        app:title="@string/ticket_title"
+        app:titleTextColor="@color/white" />
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:fillViewport="true">
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingBottom="16dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:paddingStart="16dp"
+            android:paddingTop="20dp"
+            android:paddingEnd="16dp">
 
-            <!-- Kartu Slip Utama -->
+            <!-- ═══════════════════════════════════
+                 KARTU TIKET UTAMA
+                 ═══════════════════════════════════ -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardCornerRadius="24dp"
-                app:cardElevation="6dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="4dp"
                 app:strokeWidth="0dp">
 
                 <LinearLayout
@@ -48,34 +49,38 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
 
-                    <!-- Header gradien -->
+                    <!-- Header tiket: gradient navy -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="@drawable/bg_banner_gradient"
                         android:orientation="vertical"
-                        android:padding="22dp">
+                        android:paddingStart="20dp"
+                        android:paddingTop="20dp"
+                        android:paddingEnd="20dp"
+                        android:paddingBottom="20dp">
 
                         <TextView
                             android:id="@+id/tvTicketDetailCode"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textColor="#CCffffff"
-                            android:textSize="12sp"
+                            android:letterSpacing="0.1"
+                            android:textColor="#99FFFFFF"
+                            android:textSize="10sp"
                             android:textStyle="bold"
-                            android:letterSpacing="0.08"
-                            tools:text="SLIP #TCK-29401" />
+                            tools:text="SLIP #TCK-928401" />
 
                         <TextView
                             android:id="@+id/tvTicketDetailTitle"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            android:textColor="@color/white"
-                            android:textSize="19sp"
-                            android:textStyle="bold"
-                            android:maxLines="2"
+                            android:layout_marginTop="4dp"
                             android:ellipsize="end"
+                            android:maxLines="2"
+                            android:lineSpacingExtra="2dp"
+                            android:textColor="@color/white"
+                            android:textSize="17sp"
+                            android:textStyle="bold"
                             tools:text="Seminar Nasional AI &amp; Perkembangan Masa Depan" />
 
                         <TextView
@@ -96,126 +101,23 @@
 
                     </LinearLayout>
 
-                    <!-- Section: Nomor Registrasi -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:background="@color/surface_card"
-                        android:gravity="center"
-                        android:orientation="vertical"
-                        android:paddingStart="20dp"
-                        android:paddingTop="20dp"
-                        android:paddingEnd="20dp"
-                        android:paddingBottom="16dp">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="SLIP PENDAFTARAN PESERTA"
-                            android:textColor="@color/primary"
-                            android:textSize="11sp"
-                            android:textStyle="bold"
-                            android:letterSpacing="0.12" />
-
-                        <View
-                            android:layout_width="40dp"
-                            android:layout_height="2dp"
-                            android:layout_marginTop="8dp"
-                            android:background="@color/primary" />
-
-                        <!-- Kotak nomor registrasi -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="14dp"
-                            android:background="@drawable/bg_badge_rounded"
-                            android:backgroundTint="@color/primary_container"
-                            android:gravity="center"
-                            android:orientation="vertical"
-                            android:padding="14dp">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Nomor Registrasi"
-                                android:textColor="@color/text_secondary"
-                                android:textSize="10sp"
-                                android:textAllCaps="true"
-                                android:letterSpacing="0.1" />
-
-                            <TextView
-                                android:id="@+id/tvQrToken"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="4dp"
-                                android:fontFamily="monospace"
-                                android:textColor="@color/primary"
-                                android:textSize="12sp"
-                                android:textStyle="bold"
-                                tools:text="EVENTCAMPUS|EVT-001|TCK-29401|220180001" />
-
-                        </LinearLayout>
-
-                        <!-- Instruksi -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="12dp"
-                            android:background="@drawable/bg_badge_rounded"
-                            android:backgroundTint="#FFF8E1"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal"
-                            android:padding="12dp">
-
-                            <ImageView
-                                android:layout_width="16dp"
-                                android:layout_height="16dp"
-                                android:src="@drawable/ic_info"
-                                app:tint="#F59E0B" />
-
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="8dp"
-                                android:text="Tunjukkan slip ini kepada panitia di meja registrasi saat tiba di lokasi"
-                                android:textColor="#92400E"
-                                android:textSize="11sp" />
-
-                        </LinearLayout>
-
-                    </LinearLayout>
-
-                    <!-- Separator dekoratif -->
+                    <!-- ── Garis cutout separator ── -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="20dp"
                         android:background="@color/background_light"
                         android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingStart="12dp"
-                        android:paddingEnd="12dp">
-
-                        <View
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:background="@drawable/bg_banner_gradient"
-                            android:backgroundTint="@color/surface_card" />
-
-                        <View
-                            android:layout_width="0dp"
-                            android:layout_height="1.5dp"
+                        android:orientation="horizontal">
+                        <View android:layout_width="10dp" android:layout_height="20dp"
+                            android:background="@color/surface_card"/>
+                        <View android:layout_width="0dp" android:layout_height="1dp"
                             android:layout_weight="1"
                             android:background="@color/stroke_border" />
-
-                        <View
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:background="@drawable/bg_banner_gradient"
-                            android:backgroundTint="@color/surface_card" />
-
+                        <View android:layout_width="10dp" android:layout_height="20dp"
+                            android:background="@color/surface_card"/>
                     </LinearLayout>
 
-                    <!-- Section: Detail Peserta & Kegiatan -->
+                    <!-- Body tiket: detail peserta + kegiatan -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -226,132 +128,103 @@
                         android:paddingEnd="20dp"
                         android:paddingBottom="20dp">
 
-                        <!-- Nama & NIM berdampingan -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal">
-
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:orientation="vertical">
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="Nama Peserta"
-                                    android:textColor="@color/text_tertiary"
-                                    android:textSize="10sp"
-                                    android:textAllCaps="true"
-                                    android:letterSpacing="0.08" />
-
-                                <TextView
-                                    android:id="@+id/tvTicketDetailName"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="3dp"
-                                    android:textColor="@color/text_primary"
-                                    android:textSize="14sp"
-                                    android:textStyle="bold"
-                                    tools:text="M. Nasyir" />
-
-                            </LinearLayout>
-
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:orientation="vertical">
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="NIM / Program Studi"
-                                    android:textColor="@color/text_tertiary"
-                                    android:textSize="10sp"
-                                    android:textAllCaps="true"
-                                    android:letterSpacing="0.08" />
-
-                                <TextView
-                                    android:id="@+id/tvTicketDetailNim"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="3dp"
-                                    android:textColor="@color/text_primary"
-                                    android:textSize="13sp"
-                                    android:textStyle="bold"
-                                    tools:text="220180001" />
-
-                            </LinearLayout>
-
-                        </LinearLayout>
-
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="1dp"
-                            android:layout_marginTop="14dp"
-                            android:layout_marginBottom="14dp"
-                            android:background="@color/stroke_border" />
-
-                        <!-- Waktu & Lokasi -->
+                        <!-- Nama Peserta -->
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Waktu &amp; Tempat"
-                            android:textColor="@color/text_tertiary"
-                            android:textSize="10sp"
+                            android:letterSpacing="0.08"
+                            android:text="NAMA PESERTA"
                             android:textAllCaps="true"
-                            android:letterSpacing="0.08" />
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
+                            android:textColor="@color/text_tertiary"
+                            android:textSize="10sp" />
+                        <TextView
+                            android:id="@+id/tvTicketDetailName"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
+                            android:layout_marginTop="2dp"
+                            android:textColor="@color/text_primary"
+                            android:textSize="15sp"
+                            android:textStyle="bold"
+                            tools:text="Nasyiruddin" />
+
+                        <!-- NIM / Prodi -->
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:letterSpacing="0.08"
+                            android:text="NIM / PROGRAM STUDI"
+                            android:textAllCaps="true"
+                            android:textColor="@color/text_tertiary"
+                            android:textSize="10sp" />
+                        <TextView
+                            android:id="@+id/tvTicketDetailNim"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textColor="@color/text_primary"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            tools:text="240170050 — Teknik Informatika" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginTop="14dp"
+                            android:layout_marginBottom="14dp"
+                            android:background="@color/stroke_border" />
+
+                        <!-- Waktu -->
+                        <LinearLayout android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
                             android:gravity="center_vertical"
                             android:orientation="horizontal">
-
-                            <ImageView
-                                android:layout_width="14dp"
-                                android:layout_height="14dp"
-                                android:src="@drawable/ic_time"
-                                app:tint="@color/primary" />
-
-                            <TextView
-                                android:id="@+id/tvTicketDetailTime"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="8dp"
-                                android:textColor="@color/text_primary"
-                                android:textSize="13sp"
-                                android:textStyle="bold"
-                                tools:text="Senin, 18 Nov 2026 • 09:00 WIB" />
-
+                            <ImageView android:layout_width="16dp" android:layout_height="16dp"
+                                android:src="@drawable/ic_calendar" app:tint="@color/primary"
+                                android:contentDescription="@null"/>
+                            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                                android:layout_weight="1" android:layout_marginStart="10dp"
+                                android:orientation="vertical">
+                                <TextView android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="WAKTU" android:textAllCaps="true"
+                                    android:textColor="@color/text_tertiary" android:textSize="10sp"
+                                    android:letterSpacing="0.08"/>
+                                <TextView android:id="@+id/tvTicketDetailTime"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="1dp"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="13sp" android:textStyle="bold"
+                                    tools:text="Senin, 18 Nov 2026 • 09:00 WIB"/>
+                            </LinearLayout>
                         </LinearLayout>
 
-                        <LinearLayout
-                            android:layout_width="match_parent"
+                        <!-- Lokasi -->
+                        <LinearLayout android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
+                            android:layout_marginTop="10dp"
                             android:gravity="center_vertical"
                             android:orientation="horizontal">
-
-                            <ImageView
-                                android:layout_width="14dp"
-                                android:layout_height="14dp"
-                                android:src="@drawable/ic_location"
-                                app:tint="@color/primary" />
-
-                            <TextView
-                                android:id="@+id/tvTicketDetailLocation"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="8dp"
-                                android:textColor="@color/text_secondary"
-                                android:textSize="12sp"
-                                tools:text="Auditorium Utama Rektorat Lt. 3" />
-
+                            <ImageView android:layout_width="16dp" android:layout_height="16dp"
+                                android:src="@drawable/ic_location" app:tint="@color/primary"
+                                android:contentDescription="@null"/>
+                            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                                android:layout_weight="1" android:layout_marginStart="10dp"
+                                android:orientation="vertical">
+                                <TextView android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="LOKASI" android:textAllCaps="true"
+                                    android:textColor="@color/text_tertiary" android:textSize="10sp"
+                                    android:letterSpacing="0.08"/>
+                                <TextView android:id="@+id/tvTicketDetailLocation"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="1dp"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="13sp" android:textStyle="bold"
+                                    tools:text="Auditorium Rektorat Lt. 3"/>
+                            </LinearLayout>
                         </LinearLayout>
 
                         <View
@@ -361,10 +234,34 @@
                             android:layout_marginBottom="14dp"
                             android:background="@color/stroke_border" />
 
-                        <!-- Tanggal Daftar -->
+                        <!-- Nomor registrasi — monospace -->
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:letterSpacing="0.08"
+                            android:text="NOMOR REGISTRASI"
+                            android:textAllCaps="true"
+                            android:textColor="@color/text_tertiary"
+                            android:textSize="10sp" />
+                        <TextView
+                            android:id="@+id/tvQrToken"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:background="@drawable/bg_badge_rounded"
+                            android:backgroundTint="@color/primary_container"
+                            android:fontFamily="monospace"
+                            android:padding="10dp"
+                            android:textColor="@color/primary"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            tools:text="EVENTCAMPUS|EVT-001|TCK-928401|240170050" />
+
+                        <!-- Tanggal daftar + Status -->
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
                             android:gravity="center_vertical"
                             android:orientation="horizontal">
 
@@ -373,27 +270,50 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:orientation="vertical">
-
-                                <TextView
-                                    android:layout_width="wrap_content"
+                                <TextView android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Tanggal Pendaftaran"
-                                    android:textColor="@color/text_tertiary"
-                                    android:textSize="10sp"
-                                    android:textAllCaps="true"
-                                    android:letterSpacing="0.08" />
-
+                                    android:text="TANGGAL DAFTAR" android:textAllCaps="true"
+                                    android:textColor="@color/text_tertiary" android:textSize="10sp"
+                                    android:letterSpacing="0.08"/>
                                 <TextView
                                     android:id="@+id/tvTicketRegisteredDate"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginTop="3dp"
+                                    android:layout_marginTop="2dp"
                                     android:textColor="@color/text_primary"
-                                    android:textSize="13sp"
+                                    android:textSize="12sp"
                                     android:textStyle="bold"
-                                    tools:text="18 Nov 2026, 10:30" />
-
+                                    tools:text="18 Nov 2026, 10:30"/>
                             </LinearLayout>
+
+                        </LinearLayout>
+
+                        <!-- Info tunjukkan slip -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
+                            android:background="@drawable/bg_badge_rounded"
+                            android:backgroundTint="@color/warning_soft"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:padding="12dp">
+
+                            <ImageView
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                android:src="@drawable/ic_info"
+                                android:contentDescription="@null"
+                                app:tint="@color/warning_icon" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:text="Tunjukkan slip ini kepada panitia di meja registrasi"
+                                android:textColor="@color/warning_text"
+                                android:textSize="11sp"
+                                tools:ignore="HardcodedText" />
 
                         </LinearLayout>
 
@@ -403,28 +323,29 @@
 
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Tombol Aksi -->
+            <!-- ── Tombol Aksi ── -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnShareSlip"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginTop="20dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="16dp"
                 android:text="Bagikan Slip Pendaftaran"
                 android:textStyle="bold"
                 app:cornerRadius="14dp"
                 app:icon="@drawable/ic_share"
                 app:iconGravity="textStart"
-                app:strokeColor="@color/primary" />
+                app:strokeColor="@color/primary"
+                tools:ignore="HardcodedText" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnDone"
                 style="@style/Widget.Material3.Button"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginTop="10dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
                 android:layout_marginBottom="8dp"
-                android:text="Kembali ke Beranda"
+                android:text="@string/ticket_btn_home"
                 android:textStyle="bold"
                 app:backgroundTint="@color/primary"
                 app:cornerRadius="14dp" />

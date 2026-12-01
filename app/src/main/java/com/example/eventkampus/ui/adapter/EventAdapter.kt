@@ -46,7 +46,26 @@ class EventAdapter(
                 event.location
             }
 
-            // Price badge
+            // ── Color strip kiri berdasarkan kategori ──────────────────────
+            val (stripColor, badgeBg, badgeText) = when (event.category.lowercase()) {
+                "seminar"      -> Triple("#0D47A1", "#EEF4FF", "#0D47A1")
+                "workshop"     -> Triple("#FF8F00", "#FFF3E0", "#E65100")
+                "lomba"        -> Triple("#7C3AED", "#F5F3FF", "#6D28D9")
+                "kepanitiaan"  -> Triple("#059669", "#ECFDF5", "#065F46")
+                "webinar"      -> Triple("#0891B2", "#ECFEFF", "#155E75")
+                "kuliah umum"  -> Triple("#DC2626", "#FEF2F2", "#991B1B")
+                "pelatihan"    -> Triple("#D97706", "#FFFBEB", "#92400E")
+                else           -> Triple("#64748B", "#F1F5F9", "#334155")
+            }
+            binding.viewCategoryStrip.setBackgroundColor(
+                android.graphics.Color.parseColor(stripColor)
+            )
+            binding.tvCategoryBadge.backgroundTintList = ColorStateList.valueOf(
+                android.graphics.Color.parseColor(badgeBg)
+            )
+            binding.tvCategoryBadge.setTextColor(android.graphics.Color.parseColor(badgeText))
+
+            // ── Price badge ────────────────────────────────────────────────
             if (event.isFree) {
                 binding.tvPriceBadge.text = "Gratis"
                 binding.tvPriceBadge.backgroundTintList = ColorStateList.valueOf(
@@ -65,16 +84,23 @@ class EventAdapter(
                 )
             }
 
-            // Quota
+            // ── Quota bar ──────────────────────────────────────────────────
             val percentage = if (event.quota > 0) {
                 ((event.registeredCount.toFloat() / event.quota) * 100).toInt()
             } else 0
             binding.pbQuota.progress = percentage
+            // Warna bar kuota: merah jika hampir habis (< 20%), kuning jika < 50%
+            val trackColor = when {
+                event.remainingQuota == 0  -> "#DC2626"
+                percentage >= 80           -> "#F59E0B"
+                else                       -> stripColor
+            }
+            binding.pbQuota.progressTintList = ColorStateList.valueOf(
+                android.graphics.Color.parseColor(trackColor)
+            )
             binding.tvQuotaInfo.text = context.getString(R.string.item_quota_remaining, event.remainingQuota)
 
-            binding.root.setOnClickListener {
-                onEventClick(event)
-            }
+            binding.root.setOnClickListener { onEventClick(event) }
         }
     }
 
