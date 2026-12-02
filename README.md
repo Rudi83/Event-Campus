@@ -174,7 +174,7 @@ git clone https://github.com/Rudi83/Event-Campus.git
 
 | Versi | Tanggal | Ringkasan |
 |---|---|---|
-| **v1.1** | Februari 2026 | Crop banner manual, approve/reject fix, dark mode, redesain UI, role admin/user |
+| **v1.1** | Oktober 2026 | Crop banner manual, approve/reject fix, dark mode, redesain UI, role admin/user |
 | **v1.0** | November 2026 | Rilis pertama — CRUD kegiatan, slip tiket, notifikasi, Maps, WebView |
 
 ---
