@@ -17,8 +17,9 @@ data class Event(
     val description: String,
     val benefits: List<String>,
     val terms: List<String>,
-    val startEpoch: Long = 0L,  // epoch millis waktu mulai event (0 = belum diset)
-    val endEpoch: Long = 0L     // epoch millis waktu selesai event
+    val startEpoch: Long = 0L,
+    val endEpoch: Long = 0L,
+    val bannerUri: String = ""   // URI lokal gambar banner (kosong = pakai gradient default)
 ) : Serializable {
     val isFree: Boolean
         get() = price <= 0.0

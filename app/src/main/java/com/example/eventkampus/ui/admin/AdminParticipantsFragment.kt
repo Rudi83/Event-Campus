@@ -129,7 +129,7 @@ class AdminParticipantsFragment : Fragment() {
                 "Kegiatan : ${ticket.eventTitle}"
             )
             .setPositiveButton("Setujui") { _, _ ->
-                val ok = repository.updateTicketStatus(ticket.ticketId, "Disetujui")
+                val ok = repository.approveTicket(ticket.ticketId)
                 if (ok) {
                     Toast.makeText(requireContext(),
                         "${ticket.participantName} disetujui.", Toast.LENGTH_SHORT).show()
@@ -151,7 +151,7 @@ class AdminParticipantsFragment : Fragment() {
                 "Kegiatan : ${ticket.eventTitle}"
             )
             .setPositiveButton("Tolak") { _, _ ->
-                val ok = repository.updateTicketStatus(ticket.ticketId, "Ditolak")
+                val ok = repository.rejectTicket(ticket.ticketId)
                 if (ok) {
                     Toast.makeText(requireContext(),
                         "${ticket.participantName} ditolak.", Toast.LENGTH_SHORT).show()

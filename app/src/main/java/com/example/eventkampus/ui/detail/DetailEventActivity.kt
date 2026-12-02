@@ -108,6 +108,18 @@ class DetailEventActivity : AppCompatActivity() {
         val currentUser = authRepository.getCurrentUser()
         binding.cardManageEvent.visibility = if (currentUser?.isAdmin == true) View.VISIBLE else View.GONE
 
+        // Tampilkan banner upload jika ada, fallback ke gradient
+        if (currentEvent.bannerUri.isNotBlank()) {
+            try {
+                binding.ivDetailBanner.setImageURI(android.net.Uri.parse(currentEvent.bannerUri))
+                binding.ivDetailBanner.visibility = View.VISIBLE
+            } catch (e: Exception) {
+                binding.ivDetailBanner.visibility = View.GONE
+            }
+        } else {
+            binding.ivDetailBanner.visibility = View.GONE
+        }
+
         binding.tvDetailCategory.text = currentEvent.category
         binding.tvDetailHeaderSpeaker.text = "Pemateri: ${currentEvent.speaker}"
         binding.tvDetailTitle.text = currentEvent.title

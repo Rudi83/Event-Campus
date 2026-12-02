@@ -46,6 +46,18 @@ class EventAdapter(
                 event.location
             }
 
+            // ── Banner gambar jika ada ────────────────────────────────────
+            if (event.bannerUri.isNotBlank()) {
+                try {
+                    binding.ivEventBanner.setImageURI(android.net.Uri.parse(event.bannerUri))
+                    binding.ivEventBanner.visibility = android.view.View.VISIBLE
+                } catch (e: Exception) {
+                    binding.ivEventBanner.visibility = android.view.View.GONE
+                }
+            } else {
+                binding.ivEventBanner.visibility = android.view.View.GONE
+            }
+
             // ── Color strip kiri berdasarkan kategori ──────────────────────
             val (stripColor, badgeBg, badgeText) = when (event.category.lowercase()) {
                 "seminar"      -> Triple("#0D47A1", "#EEF4FF", "#0D47A1")

@@ -13,7 +13,7 @@ class EventDatabaseHelper(context: Context) :
 
     companion object {
         const val DATABASE_NAME = "event_kampus.db"
-        const val DATABASE_VERSION = 2  // dinaikkan untuk migrasi tambah kolom waktu
+        const val DATABASE_VERSION = 3  // v3: tambah kolom banner_uri
 
         // Table Events
         const val TABLE_EVENTS = "events"
@@ -32,9 +32,9 @@ class EventDatabaseHelper(context: Context) :
         const val COL_EVENT_BENEFITS = "benefits"
         const val COL_EVENT_TERMS = "terms"
         const val COL_EVENT_CREATED_AT = "created_at"
-        // Waktu mulai & selesai event dalam epoch millis (0 = belum diset)
         const val COL_EVENT_START_EPOCH = "start_epoch"
         const val COL_EVENT_END_EPOCH   = "end_epoch"
+        const val COL_EVENT_BANNER_URI  = "banner_uri"  // URI gambar banner lokal
 
         // Table Tickets
         const val TABLE_TICKETS = "tickets"
@@ -83,7 +83,8 @@ class EventDatabaseHelper(context: Context) :
                 $COL_EVENT_TERMS TEXT,
                 $COL_EVENT_CREATED_AT INTEGER NOT NULL,
                 $COL_EVENT_START_EPOCH INTEGER NOT NULL DEFAULT 0,
-                $COL_EVENT_END_EPOCH INTEGER NOT NULL DEFAULT 0
+                $COL_EVENT_END_EPOCH INTEGER NOT NULL DEFAULT 0,
+                $COL_EVENT_BANNER_URI TEXT NOT NULL DEFAULT ''
             )
         """.trimIndent()
 
@@ -114,9 +115,11 @@ class EventDatabaseHelper(context: Context) :
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
         if (oldVersion < 2) {
-            // Tambah kolom waktu epoch tanpa menghapus data
             db.execSQL("ALTER TABLE $TABLE_EVENTS ADD COLUMN $COL_EVENT_START_EPOCH INTEGER NOT NULL DEFAULT 0")
             db.execSQL("ALTER TABLE $TABLE_EVENTS ADD COLUMN $COL_EVENT_END_EPOCH INTEGER NOT NULL DEFAULT 0")
+        }
+        if (oldVersion < 3) {
+            db.execSQL("ALTER TABLE $TABLE_EVENTS ADD COLUMN $COL_EVENT_BANNER_URI TEXT NOT NULL DEFAULT ''")
         }
     }
 
@@ -266,6 +269,7 @@ class EventDatabaseHelper(context: Context) :
             put(COL_EVENT_CREATED_AT, System.currentTimeMillis())
             put(COL_EVENT_START_EPOCH, event.startEpoch)
             put(COL_EVENT_END_EPOCH, event.endEpoch)
+            put(COL_EVENT_BANNER_URI, event.bannerUri)
         }
         return db.insertWithOnConflict(TABLE_EVENTS, null, values, SQLiteDatabase.CONFLICT_REPLACE)
     }
@@ -360,6 +364,7 @@ class EventDatabaseHelper(context: Context) :
             put(COL_EVENT_TERMS, event.terms.joinToString(DELIMITER))
             put(COL_EVENT_START_EPOCH, event.startEpoch)
             put(COL_EVENT_END_EPOCH, event.endEpoch)
+            put(COL_EVENT_BANNER_URI, event.bannerUri)
         }
         return db.update(TABLE_EVENTS, values, "$COL_EVENT_ID = ?", arrayOf(event.id))
     }
@@ -450,7 +455,8 @@ class EventDatabaseHelper(context: Context) :
             benefits = benefits,
             terms = terms,
             startEpoch = cursor.getLong(cursor.getColumnIndexOrThrow(COL_EVENT_START_EPOCH)),
-            endEpoch   = cursor.getLong(cursor.getColumnIndexOrThrow(COL_EVENT_END_EPOCH))
+            endEpoch   = cursor.getLong(cursor.getColumnIndexOrThrow(COL_EVENT_END_EPOCH)),
+            bannerUri  = cursor.getString(cursor.getColumnIndexOrThrow(COL_EVENT_BANNER_URI)) ?: ""
         )
     }
 

@@ -172,6 +172,20 @@ class AddEditEventActivity : AppCompatActivity() {
             pickedEndEpoch = event.endEpoch
             binding.etEventEndTime.setText(sdf.format(event.endEpoch))
         }
+
+        // Load banner yang sudah ada
+        if (event.bannerUri.isNotBlank()) {
+            try {
+                val uri = android.net.Uri.parse(event.bannerUri)
+                bannerUri = uri
+                binding.ivBannerPreview.setImageURI(uri)
+                binding.ivBannerPreview.visibility = View.VISIBLE
+                binding.layoutBannerPlaceholder.visibility = View.GONE
+                binding.btnRemoveBanner.visibility = View.VISIBLE
+            } catch (e: Exception) {
+                // URI tidak valid, biarkan placeholder
+            }
+        }
     }
 
     private fun setupListeners() {
@@ -523,7 +537,8 @@ class AddEditEventActivity : AppCompatActivity() {
                 benefits = benefitsList,
                 terms = termsList,
                 startEpoch = startEpoch,
-                endEpoch = endEpoch
+                endEpoch = endEpoch,
+                bannerUri = bannerUri?.toString() ?: oldEvent.bannerUri
             )
             success = repository.updateEvent(updatedEvent)
             actionLabel = "diperbarui"
@@ -546,7 +561,8 @@ class AddEditEventActivity : AppCompatActivity() {
                 benefits = benefitsList,
                 terms = termsList,
                 startEpoch = startEpoch,
-                endEpoch = endEpoch
+                endEpoch = endEpoch,
+                bannerUri = bannerUri?.toString() ?: ""
             )
             success = repository.createEvent(newEvent)
             actionLabel = "ditambahkan"

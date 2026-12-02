@@ -249,7 +249,8 @@ class ManageParticipantsActivity : AppCompatActivity() {
                 "Prodi : ${ticket.participantProdi}"
             )
             .setPositiveButton("Setujui") { _, _ ->
-                val success = repository.updateTicketStatus(ticket.ticketId, "Disetujui")
+                // Gunakan approveTicket agar kuota ter-increment
+                val success = repository.approveTicket(ticket.ticketId)
                 if (success) {
                     Toast.makeText(this, "Pendaftaran ${ticket.participantName} telah disetujui.", Toast.LENGTH_SHORT).show()
                     loadParticipants()
@@ -272,7 +273,8 @@ class ManageParticipantsActivity : AppCompatActivity() {
                 "Peserta akan mendapat status 'Ditolak' pada tiketnya."
             )
             .setPositiveButton("Tolak") { _, _ ->
-                val success = repository.updateTicketStatus(ticket.ticketId, "Ditolak")
+                // Gunakan rejectTicket agar kuota dikembalikan jika sebelumnya disetujui
+                val success = repository.rejectTicket(ticket.ticketId)
                 if (success) {
                     Toast.makeText(this, "Pendaftaran ${ticket.participantName} telah ditolak.", Toast.LENGTH_SHORT).show()
                     loadParticipants()
