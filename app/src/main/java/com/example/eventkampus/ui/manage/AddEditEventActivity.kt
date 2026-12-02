@@ -20,7 +20,6 @@ import com.example.eventkampus.data.repository.EventRepository
 import com.example.eventkampus.databinding.ActivityAddEditEventBinding
 import com.example.eventkampus.ui.map.LocationPickerActivity
 import com.example.eventkampus.util.EventScheduler
-import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
@@ -44,35 +43,36 @@ class AddEditEventActivity : AppCompatActivity() {
     // URI gambar banner yang dipilih dari galeri (null = tidak ada / pakai default)
     private var bannerUri: Uri? = null
 
-    // URI file sementara untuk hasil crop
-    private var cropDestUri: Uri? = null
-
-    // Launcher ke galeri untuk pilih banner — setelah dipilih langsung buka crop
+    // Launcher ke galeri untuk pilih banner — setelah dipilih langsung buka crop manual
     private val bannerPickerLauncher = registerForActivityResult(
         ActivityResultContracts.GetContent()
     ) { uri: Uri? ->
         if (uri != null) {
-            launchCrop(uri)
+            // Buka CropImageActivity in-app
+            val cropIntent = Intent(this, CropImageActivity::class.java).apply {
+                putExtra(CropImageActivity.EXTRA_SOURCE_URI, uri.toString())
+            }
+            cropLauncher.launch(cropIntent)
         }
     }
 
-    // Launcher untuk menerima hasil crop
+    // Launcher menerima hasil crop dari CropImageActivity
     private val cropLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
         if (result.resultCode == Activity.RESULT_OK) {
-            val croppedUri = cropDestUri ?: return@registerForActivityResult
-            // Ambil persistent permission pada URI hasil crop (file lokal)
-            try {
-                contentResolver.takePersistableUriPermission(
-                    croppedUri,
-                    Intent.FLAG_GRANT_READ_URI_PERMISSION
-                )
-            } catch (_: SecurityException) {}
-            bannerUri = croppedUri
-            showBannerPreview(croppedUri)
+            val uriString = result.data?.getStringExtra(CropImageActivity.RESULT_CROPPED_URI)
+            if (uriString != null) {
+                val croppedUri = Uri.parse(uriString)
+                try {
+                    contentResolver.takePersistableUriPermission(
+                        croppedUri, Intent.FLAG_GRANT_READ_URI_PERMISSION
+                    )
+                } catch (_: SecurityException) {}
+                bannerUri = croppedUri
+                showBannerPreview(croppedUri)
+            }
         }
-        // Jika cancel, biarkan banner sebelumnya (atau kosong)
     }
 
     // Launcher ke LocationPickerActivity
@@ -127,55 +127,6 @@ class AddEditEventActivity : AppCompatActivity() {
     }
 
     // ─── Banner: Crop & Preview ───────────────────────────────────────────────
-
-    /**
-     * Buka system crop intent dengan rasio 16:9 (banner landscape).
-     * Hasil crop disimpan ke file sementara di cache internal.
-     */
-    private fun launchCrop(sourceUri: Uri) {
-        try {
-            val cropDir = File(cacheDir, "banner_crops").apply { mkdirs() }
-            val cropFile = File(cropDir, "banner_${System.currentTimeMillis()}.jpg")
-            val destUri = FileProvider.getUriForFile(
-                this, "${packageName}.fileprovider", cropFile
-            )
-            cropDestUri = destUri
-
-            val cropIntent = Intent("com.android.camera.action.CROP").apply {
-                setDataAndType(sourceUri, "image/*")
-                putExtra("output", destUri)
-                putExtra("outputX", 1280)
-                putExtra("outputY", 720)
-                putExtra("aspectX", 16)
-                putExtra("aspectY", 9)
-                putExtra("scale", true)
-                putExtra("scaleUpIfNeeded", true)
-                putExtra("return-data", false)
-                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
-            }
-
-            if (packageManager.queryIntentActivities(cropIntent, 0).isNotEmpty()) {
-                cropLauncher.launch(cropIntent)
-            } else {
-                // Tidak ada crop app — pakai gambar asli
-                Toast.makeText(this, "Perangkat tidak mendukung crop. Gambar digunakan langsung.", Toast.LENGTH_SHORT).show()
-                useBannerDirectly(sourceUri)
-            }
-        } catch (e: Exception) {
-            useBannerDirectly(sourceUri)
-        }
-    }
-
-    private fun useBannerDirectly(sourceUri: Uri) {
-        try {
-            contentResolver.takePersistableUriPermission(
-                sourceUri, Intent.FLAG_GRANT_READ_URI_PERMISSION
-            )
-        } catch (_: SecurityException) {}
-        bannerUri = sourceUri
-        showBannerPreview(sourceUri)
-    }
 
     private fun showBannerPreview(uri: Uri) {
         try {
