@@ -66,7 +66,7 @@ class AdminParticipantsFragment : Fragment() {
     private fun setupFilterChips() {
         binding.chipGroupFilter.setOnCheckedStateChangeListener { _, checkedIds ->
             currentFilter = when (checkedIds.firstOrNull()) {
-                binding.chipPending.id  -> "Terdaftar"
+                binding.chipPending.id  -> "Menunggu"
                 binding.chipApproved.id -> "Disetujui"
                 binding.chipRejected.id -> "Ditolak"
                 else                   -> "Semua"
@@ -86,6 +86,8 @@ class AdminParticipantsFragment : Fragment() {
         // Filter tiket sesuai chip
         val filtered = if (currentFilter == "Semua") {
             allTickets
+        } else if (currentFilter == "Menunggu") {
+            allTickets.filter { it.status == "Menunggu" || it.status == "Terdaftar" }
         } else {
             allTickets.filter { it.status == currentFilter }
         }
@@ -112,12 +114,13 @@ class AdminParticipantsFragment : Fragment() {
     }
 
     private fun updateSummary() {
+        val pending = allTickets.count { it.status == "Menunggu" || it.status == "Terdaftar" }
         binding.tvSummaryTotal.text    = allTickets.size.toString()
-        binding.tvSummaryPending.text  = allTickets.count { it.status == "Terdaftar" }.toString()
+        binding.tvSummaryPending.text  = pending.toString()
         binding.tvSummaryApproved.text = allTickets.count { it.status == "Disetujui" }.toString()
         binding.tvSummaryRejected.text = allTickets.count { it.status == "Ditolak" }.toString()
         binding.tvAdminSummary.text    =
-            "${allTickets.size} pendaftaran • ${allTickets.count { it.status == "Terdaftar" }} menunggu review"
+            "${allTickets.size} pendaftaran • $pending menunggu review"
     }
 
     private fun showApproveDialog(ticket: Ticket) {

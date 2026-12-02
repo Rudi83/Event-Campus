@@ -52,7 +52,7 @@ class GroupedParticipantsAdapter(
                         eventTitle = tickets.firstOrNull()?.eventTitle ?: "Kegiatan",
                         category   = tickets.firstOrNull()?.eventCategory ?: "",
                         count      = tickets.size,
-                        countPending  = tickets.count { it.status == "Terdaftar" },
+                        countPending  = tickets.count { it.status == "Menunggu" || it.status == "Terdaftar" },
                         countApproved = tickets.count { it.status == "Disetujui" },
                         countRejected = tickets.count { it.status == "Ditolak" }
                     )
@@ -144,7 +144,7 @@ class GroupedParticipantsAdapter(
                 ColorStateList.valueOf(Color.parseColor(bgColor))
             b.tvParticipantStatus.setTextColor(Color.parseColor(textColor))
 
-            val showActions = ticket.status == "Terdaftar"
+            val showActions = ticket.status == "Menunggu" || ticket.status == "Terdaftar"
             b.layoutActionButtons.visibility = if (showActions) View.VISIBLE else View.GONE
             b.btnApprove.setOnClickListener { onApprove(ticket) }
             b.btnReject.setOnClickListener  { onReject(ticket) }

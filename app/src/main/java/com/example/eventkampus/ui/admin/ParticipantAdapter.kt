@@ -59,8 +59,8 @@ class ParticipantAdapter(
                 ColorStateList.valueOf(Color.parseColor(bgColor))
             binding.tvParticipantStatus.setTextColor(Color.parseColor(textColor))
 
-            // Tombol aksi hanya tampil saat status "Terdaftar" (menunggu review)
-            val showActions = ticket.status == "Terdaftar"
+            // Tombol aksi tampil untuk status "Menunggu" atau "Terdaftar" (backward compat)
+            val showActions = ticket.status == "Menunggu" || ticket.status == "Terdaftar"
             binding.layoutActionButtons.visibility = if (showActions) View.VISIBLE else View.GONE
 
             binding.btnApprove.setOnClickListener { onApprove(ticket) }

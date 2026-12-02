@@ -90,7 +90,7 @@ class ManageParticipantsActivity : AppCompatActivity() {
     private fun setupFilterChips() {
         binding.chipGroupFilter.setOnCheckedStateChangeListener { _, checkedIds ->
             currentFilter = when (checkedIds.firstOrNull()) {
-                binding.chipPending.id  -> "Terdaftar"
+                binding.chipPending.id  -> "Menunggu"
                 binding.chipApproved.id -> "Disetujui"
                 binding.chipRejected.id -> "Ditolak"
                 else                   -> "Semua"
@@ -108,6 +108,9 @@ class ManageParticipantsActivity : AppCompatActivity() {
     private fun applyFilter() {
         val filtered = if (currentFilter == "Semua") {
             allTickets
+        } else if (currentFilter == "Menunggu") {
+            // Tampilkan "Menunggu" dan "Terdaftar" (status lama) di filter chip Menunggu
+            allTickets.filter { it.status == "Menunggu" || it.status == "Terdaftar" }
         } else {
             allTickets.filter { it.status == currentFilter }
         }
@@ -130,9 +133,10 @@ class ManageParticipantsActivity : AppCompatActivity() {
     }
 
     private fun updateSummary() {
+        val pending = allTickets.count { it.status == "Menunggu" || it.status == "Terdaftar" }
         binding.tvSummaryTotal.text    = allTickets.size.toString()
         binding.tvSummaryApproved.text = allTickets.count { it.status == "Disetujui" }.toString()
-        binding.tvSummaryPending.text  = allTickets.count { it.status == "Terdaftar" }.toString()
+        binding.tvSummaryPending.text  = pending.toString()
         binding.tvSummaryRejected.text = allTickets.count { it.status == "Ditolak" }.toString()
     }
 
@@ -152,7 +156,7 @@ class ManageParticipantsActivity : AppCompatActivity() {
         val options = arrayOf(
             "Semua Peserta (${allTickets.size})",
             "Disetujui saja (${allTickets.count { it.status == "Disetujui" }})",
-            "Terdaftar / Menunggu (${allTickets.count { it.status == "Terdaftar" }})"
+            "Menunggu / Belum Diproses (${allTickets.count { it.status == "Menunggu" || it.status == "Terdaftar" }})"
         )
 
         AlertDialog.Builder(this)
@@ -161,7 +165,7 @@ class ManageParticipantsActivity : AppCompatActivity() {
                 val filtered = when (which) {
                     0 -> allTickets
                     1 -> allTickets.filter { it.status == "Disetujui" }
-                    2 -> allTickets.filter { it.status == "Terdaftar" }
+                    2 -> allTickets.filter { it.status == "Menunggu" || it.status == "Terdaftar" }
                     else -> allTickets
                 }
                 exportContacts(filtered)
