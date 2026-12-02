@@ -232,7 +232,6 @@ class AddEditEventActivity : AppCompatActivity() {
         }
         binding.btnRemoveBanner.setOnClickListener {
             bannerUri = null
-            cropDestUri = null
             binding.ivBannerPreview.setImageURI(null)
             binding.ivBannerPreview.visibility = View.GONE
             binding.layoutBannerPlaceholder.visibility = View.VISIBLE
