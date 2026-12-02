@@ -36,6 +36,14 @@
                     android:scaleType="centerCrop"
                     android:visibility="gone" />
 
+                <!-- Scrim gelap di bawah teks agar terbaca di atas foto apapun -->
+                <View
+                    android:id="@+id/viewBannerScrim"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_banner_scrim"
+                    android:visibility="gone" />
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -66,6 +74,10 @@
                         android:layout_marginTop="8dp"
                         android:textColor="@color/white"
                         android:textSize="14sp"
+                        android:shadowColor="#99000000"
+                        android:shadowDx="0"
+                        android:shadowDy="1"
+                        android:shadowRadius="4"
                         tools:text="Speaker: Dr. Pratama Yudha" />
                 </LinearLayout>
 

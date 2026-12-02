@@ -112,23 +112,26 @@ class DetailEventActivity : AppCompatActivity() {
         if (currentEvent.bannerUri.isNotBlank()) {
             try {
                 val uri = android.net.Uri.parse(currentEvent.bannerUri)
-                // Verifikasi permission sebelum load
-                binding.ivDetailBanner.setImageURI(null) // reset dulu
+                binding.ivDetailBanner.setImageURI(null)
                 binding.ivDetailBanner.setImageURI(uri)
-                // Cek apakah gambar berhasil dimuat (drawable tidak null)
                 if (binding.ivDetailBanner.drawable != null) {
                     binding.ivDetailBanner.visibility = View.VISIBLE
+                    // Tampilkan scrim agar teks pemateri & badge terbaca
+                    binding.viewBannerScrim.visibility = View.VISIBLE
                 } else {
                     binding.ivDetailBanner.visibility = View.GONE
+                    binding.viewBannerScrim.visibility = View.GONE
                 }
             } catch (e: SecurityException) {
-                // URI permission hangus — sembunyikan banner
                 binding.ivDetailBanner.visibility = View.GONE
+                binding.viewBannerScrim.visibility = View.GONE
             } catch (e: Exception) {
                 binding.ivDetailBanner.visibility = View.GONE
+                binding.viewBannerScrim.visibility = View.GONE
             }
         } else {
             binding.ivDetailBanner.visibility = View.GONE
+            binding.viewBannerScrim.visibility = View.GONE
         }
 
         binding.tvDetailCategory.text = currentEvent.category
