@@ -182,7 +182,7 @@ git clone https://github.com/Rudi83/Event-Campus.git
 ## 👨‍💻 Developer
 
 **Nasyiruddin** · NIM 240170050 · Teknik Informatika · UNIMAL  
-📧 nasyir@mhs.unimal.ac.id · Pemrograman Mobile — Semester 5, 2026
+📧 nasyiruddin836@gmail.com · Pemrograman Mobile — Semester 5, 2026
 
 ---
 
