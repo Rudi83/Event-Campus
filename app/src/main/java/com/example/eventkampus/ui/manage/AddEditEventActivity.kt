@@ -47,6 +47,16 @@ class AddEditEventActivity : AppCompatActivity() {
         ActivityResultContracts.GetContent()
     ) { uri: Uri? ->
         if (uri != null) {
+            // Minta persistent read permission agar URI tetap valid
+            // bahkan setelah Activity picker ditutup dan app di-restart
+            try {
+                contentResolver.takePersistableUriPermission(
+                    uri,
+                    android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION
+                )
+            } catch (e: SecurityException) {
+                // Beberapa provider tidak mendukung persistable permission — abaikan
+            }
             bannerUri = uri
             binding.ivBannerPreview.setImageURI(uri)
             binding.ivBannerPreview.visibility = View.VISIBLE
@@ -177,13 +187,23 @@ class AddEditEventActivity : AppCompatActivity() {
         if (event.bannerUri.isNotBlank()) {
             try {
                 val uri = android.net.Uri.parse(event.bannerUri)
+                // Coba ambil persistent permission lagi (untuk berjaga-jaga)
+                try {
+                    contentResolver.takePersistableUriPermission(
+                        uri,
+                        android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION
+                    )
+                } catch (_: SecurityException) {}
                 bannerUri = uri
+                binding.ivBannerPreview.setImageURI(null)
                 binding.ivBannerPreview.setImageURI(uri)
-                binding.ivBannerPreview.visibility = View.VISIBLE
-                binding.layoutBannerPlaceholder.visibility = View.GONE
-                binding.btnRemoveBanner.visibility = View.VISIBLE
+                if (binding.ivBannerPreview.drawable != null) {
+                    binding.ivBannerPreview.visibility = View.VISIBLE
+                    binding.layoutBannerPlaceholder.visibility = View.GONE
+                    binding.btnRemoveBanner.visibility = View.VISIBLE
+                }
             } catch (e: Exception) {
-                // URI tidak valid, biarkan placeholder
+                // URI tidak valid atau permission hangus — biarkan placeholder
             }
         }
     }

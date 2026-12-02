@@ -111,8 +111,19 @@ class DetailEventActivity : AppCompatActivity() {
         // Tampilkan banner upload jika ada, fallback ke gradient
         if (currentEvent.bannerUri.isNotBlank()) {
             try {
-                binding.ivDetailBanner.setImageURI(android.net.Uri.parse(currentEvent.bannerUri))
-                binding.ivDetailBanner.visibility = View.VISIBLE
+                val uri = android.net.Uri.parse(currentEvent.bannerUri)
+                // Verifikasi permission sebelum load
+                binding.ivDetailBanner.setImageURI(null) // reset dulu
+                binding.ivDetailBanner.setImageURI(uri)
+                // Cek apakah gambar berhasil dimuat (drawable tidak null)
+                if (binding.ivDetailBanner.drawable != null) {
+                    binding.ivDetailBanner.visibility = View.VISIBLE
+                } else {
+                    binding.ivDetailBanner.visibility = View.GONE
+                }
+            } catch (e: SecurityException) {
+                // URI permission hangus — sembunyikan banner
+                binding.ivDetailBanner.visibility = View.GONE
             } catch (e: Exception) {
                 binding.ivDetailBanner.visibility = View.GONE
             }

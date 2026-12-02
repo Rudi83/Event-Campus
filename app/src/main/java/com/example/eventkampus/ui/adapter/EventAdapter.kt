@@ -49,8 +49,14 @@ class EventAdapter(
             // ── Banner gambar jika ada ────────────────────────────────────
             if (event.bannerUri.isNotBlank()) {
                 try {
-                    binding.ivEventBanner.setImageURI(android.net.Uri.parse(event.bannerUri))
-                    binding.ivEventBanner.visibility = android.view.View.VISIBLE
+                    val uri = android.net.Uri.parse(event.bannerUri)
+                    binding.ivEventBanner.setImageURI(null)
+                    binding.ivEventBanner.setImageURI(uri)
+                    if (binding.ivEventBanner.drawable != null) {
+                        binding.ivEventBanner.visibility = android.view.View.VISIBLE
+                    } else {
+                        binding.ivEventBanner.visibility = android.view.View.GONE
+                    }
                 } catch (e: Exception) {
                     binding.ivEventBanner.visibility = android.view.View.GONE
                 }
