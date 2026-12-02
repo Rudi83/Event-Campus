@@ -216,9 +216,6 @@ class AddEditEventActivity : AppCompatActivity() {
             openMapsForLocationPick()
         }
 
-        // Field tanggal/waktu deskriptif diisi otomatis dari syncDateTimeDisplay()
-        // Tidak ada field etEventDateTime lagi — sudah dihapus
-
         // Waktu mulai event (epoch)
         binding.etEventStartTime.isFocusable = false
         binding.etEventStartTime.isClickable = true
@@ -234,8 +231,6 @@ class AddEditEventActivity : AppCompatActivity() {
                     binding.etEventEndTime.setText(sdf.format(suggestEnd))
                     pickedEndEpoch = suggestEnd
                 }
-                // Update field display jika start diisi
-                syncDateTimeDisplay()
             }
         }
 
@@ -247,7 +242,6 @@ class AddEditEventActivity : AppCompatActivity() {
                 binding.etEventEndTime.setText(displayText)
                 pickedEndEpoch = epochMillis
                 binding.tilEventEndTime.error = null
-                syncDateTimeDisplay()
             }
         }
     }
@@ -339,7 +333,6 @@ class AddEditEventActivity : AppCompatActivity() {
     /**
      * Bangun string datetime deskriptif dari epoch start & end.
      * Contoh: "Senin, 18 Nov 2026 • 09:00 - 12:30 WIB"
-     * Jika start belum diset, kembalikan string kosong.
      */
     private fun buildDateTimeDisplay(): String {
         if (pickedStartEpoch <= 0L) return ""
@@ -360,14 +353,6 @@ class AddEditEventActivity : AppCompatActivity() {
         }
     }
 
-    /**
-     * syncDateTimeDisplay: sudah tidak diperlukan karena field etEventDateTime dihapus.
-     * Fungsi ini dibiarkan kosong untuk kompatibilitas pemanggilan yang ada.
-     */
-    private fun syncDateTimeDisplay() {
-        // Field teks datetime sudah dihapus dari layout — tidak ada yang perlu diupdate
-    }
-
     private fun saveEvent() {
         clearFieldErrors()
 
@@ -375,7 +360,7 @@ class AddEditEventActivity : AppCompatActivity() {
         val category = binding.actvEventCategory.text?.toString()?.trim().orEmpty()
         val organizer = binding.etEventOrganizer.text?.toString()?.trim().orEmpty()
         val speaker = binding.etEventSpeaker.text?.toString()?.trim().orEmpty()
-        // dateTime diambil dari syncDateTimeDisplay atau epoch
+        // dateTime diambil dari epoch menggunakan buildDateTimeDisplay()
         val dateTime = buildDateTimeDisplay()
         val location = binding.etEventLocation.text?.toString()?.trim().orEmpty()
         val isOnline = binding.rbFormatOnline.isChecked

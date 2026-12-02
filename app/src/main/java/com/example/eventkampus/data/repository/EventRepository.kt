@@ -116,9 +116,7 @@ class EventRepository private constructor(context: Context) {
             price = freshEvent.price
         )
 
-        // JANGAN increment dulu — tunggu admin approve
-        // dbHelper.incrementRegisteredCount(freshEvent.id)
-        // Simpan tiket di SQLite
+        // Status "Menunggu" — kuota baru dihitung setelah admin setujui
         dbHelper.insertTicket(ticket)
 
         return ticket
@@ -181,20 +179,6 @@ class EventRepository private constructor(context: Context) {
      */
     fun updateTicketStatus(ticketId: String, newStatus: String): Boolean {
         return dbHelper.updateTicketStatus(ticketId, newStatus) > 0
-    }
-
-    /**
-     * DELETE: Batalkan pendaftaran tiket dari SQLite
-     */
-    fun cancelTicket(ticketId: String): Boolean {
-        return dbHelper.deleteTicket(ticketId) > 0
-    }
-
-    /**
-     * Reset semua tiket di SQLite
-     */
-    fun clearAllTickets() {
-        dbHelper.clearAllTickets()
     }
 
     companion object {
